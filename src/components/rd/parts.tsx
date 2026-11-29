@@ -48,6 +48,17 @@ export function BaSlider({
   );
 }
 
+const TRUST_ICONS = [
+  // photo
+  <svg key="p" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2" /><circle cx="12" cy="13" r="3.5" /><path d="M8.5 6l1.5-2h4l1.5 2" /></svg>,
+  // refund
+  <svg key="r" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4v4h4" /><path d="M15 9.2a3.4 3.4 0 1 0 0 5.6M8.6 11.2h4.4M8.6 12.9h4.4" /></svg>,
+  // location
+  <svg key="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>,
+  // chat
+  <svg key="c" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" /></svg>,
+];
+
 export function TrustStrip({ lang }: { lang: Lang }) {
   const items =
     lang === "en"
@@ -66,10 +77,13 @@ export function TrustStrip({ lang }: { lang: Lang }) {
   return (
     <section className={s.trustBand}>
       <div className={`${s.wrap} ${s.trust}`}>
-        {items.map(([a, b]) => (
-          <div key={a}>
-            <strong>{a}</strong>
-            <span>{b}</span>
+        {items.map(([a, b], i) => (
+          <div key={a} className={s.trustItem}>
+            <span className={s.trustIcon}>{TRUST_ICONS[i]}</span>
+            <div>
+              <strong>{a}</strong>
+              <span>{b}</span>
+            </div>
           </div>
         ))}
       </div>

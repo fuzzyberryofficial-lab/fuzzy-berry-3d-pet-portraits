@@ -1,6 +1,6 @@
 "use client";
 
-import { Fraunces, Poppins } from "next/font/google";
+import { baloo, poppins, logoFont } from "../site/fonts";
 import siteStyles from "../site/site.module.css";
 import styles from "./FaqsPage.module.css";
 import SiteNav from "../site/SiteNav";
@@ -8,9 +8,8 @@ import SiteFooter from "../site/SiteFooter";
 import { useLang } from "../site/useLang";
 import { FAQ_DE, FAQ_EN, TR } from "./translations";
 import ProcessSteps from "../site/ProcessSteps";
+import { PhotoGuide } from "../rd/parts";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 export default function FaqsPage() {
   const [lang, setLang] = useLang();
@@ -18,7 +17,7 @@ export default function FaqsPage() {
   const faqGroups = lang === "en" ? FAQ_EN : FAQ_DE;
 
   return (
-    <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable}`}>
+    <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable} ${logoFont.variable}`}>
       <SiteNav t={t} lang={lang} onLangChange={setLang} current="faqs" />
 
       <div className={styles.wrap}>
@@ -28,7 +27,7 @@ export default function FaqsPage() {
           <div key={group.title} className={styles.group}>
             <h2 className={styles.groupTitle}>{group.title}</h2>
             {group.items.map((qa) => (
-              <details key={qa.q} className={styles.item}>
+              <details key={qa.q} id={qa.photoGuide ? "photo" : undefined} open={qa.photoGuide} className={styles.item}>
                 <summary>{qa.q}</summary>
                 <p className={styles.answerSummary}>{qa.summary}</p>
                 {qa.process ? (
@@ -40,6 +39,7 @@ export default function FaqsPage() {
                     ))}
                   </ul>
                 )}
+                {qa.photoGuide && <PhotoGuide lang={lang} />}
               </details>
             ))}
           </div>

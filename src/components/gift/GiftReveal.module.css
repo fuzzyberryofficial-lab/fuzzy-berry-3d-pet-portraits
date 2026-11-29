@@ -69,9 +69,9 @@
   margin-left: -126px;
   z-index: 1;
   background: var(--surface);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: none;
   overflow: hidden;
   /* tucked inside the box: narrower than the box so no edge peeks out */
   transform-origin: 50% 100%;
@@ -88,11 +88,11 @@
 
 .cardBand {
   background: var(--sun);
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
   padding: 8px 12px;
   text-align: center;
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 400;
   font-size: 16px;
   color: var(--ink);
 }
@@ -107,7 +107,7 @@
 
 .cardKicker {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 700;
+  font-weight: 400;
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -116,7 +116,7 @@
 
 .cardAmount {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 400;
   font-size: 46px;
   line-height: 1;
 }
@@ -124,7 +124,7 @@
 .cardCode {
   margin-top: 4px;
   padding: 7px 12px;
-  border: 2px dashed var(--ink);
+  border: 1px dashed #B9BFD3;
   border-radius: 12px;
   font-weight: 700;
   font-size: 16px;
@@ -163,7 +163,7 @@
 .lid {
   position: absolute;
   left: 50%;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line);
 }
 
 .boxBody {
@@ -186,8 +186,8 @@
   width: 30px;
   margin-left: -16px;
   background: #ffd75e;
-  border-left: 2px solid var(--ink);
-  border-right: 2px solid var(--ink);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
 }
 
 .lid {
@@ -225,7 +225,7 @@
   margin: 6px 0 0;
   text-align: center;
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 700;
+  font-weight: 400;
   font-size: 17px;
   color: var(--plum-badge);
   animation: pulse 1.8s ease-in-out infinite;
@@ -307,14 +307,14 @@
 .forLine {
   margin: 0;
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 400;
   font-size: 22px;
 }
 
 .fromLine {
   margin: -4px 0 0;
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 700;
+  font-weight: 400;
   font-size: 17px;
   color: var(--plum-badge);
 }

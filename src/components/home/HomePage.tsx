@@ -1,29 +1,35 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { Fraunces, Poppins } from "next/font/google";
+import { useEffect, useRef, useState } from "react";
+import { baloo, poppins, logoFont } from "../site/fonts";
 import Link from "next/link";
 import siteStyles from "../site/site.module.css";
 import styles from "./HomePage.module.css";
+import rd from "../rd/rd.module.css";
 import SiteNav from "../site/SiteNav";
 import SiteFooter from "../site/SiteFooter";
-import Reveal from "../site/Reveal";
-import SiteImage from "../site/SiteImage";
-import InstagramEmbedGrid from "./InstagramEmbedGrid";
-import ExternalGate from "../site/ExternalGate";
 import LazyVideo from "./LazyVideo";
-import BeforeAfter from "./BeforeAfter";
 import { useLang } from "../site/useLang";
 import ChristmasCountdown from "../site/ChristmasCountdown";
-import AskFirst from "../site/AskFirst";
+import { BaSlider, Faq, PayMarks, PriceCards, TrustStrip, WHATSAPP } from "../rd/parts";
 import { TR } from "./translations";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function HomePage({ instagramPosts }: { instagramPosts: string[] }) {
   const [lang, setLang] = useLang();
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  // Sticky "order" bar on phones: only once the hero buttons have scrolled away,
+  // so it never sits on top of the headline.
+  const heroCtaRef = useRef<HTMLDivElement>(null);
+  const [showSticky, setShowSticky] = useState(false);
+  useEffect(() => {
+    const el = heroCtaRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setShowSticky(!entry.isIntersecting && entry.boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     // Belt-and-suspenders autoplay. The muted/autoPlay attributes alone can
     // still miss the browser's autoplay window (React hydration timing, the
@@ -82,274 +88,188 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
   }, []);
 
   const t = TR[lang];
-  const isEn = lang === "en";
-
-  const styleCards = [
-    {
-      key: "single",
-      kicker: isEn ? "Single Pet" : "Einzeltier",
-      title: isEn ? "Single Pet" : "Einzeltier",
-      body: isEn ? "One companion, in focus." : "Ein Begleiter ganz im Mittelpunkt.",
-      cta: isEn ? "View collection" : "Zur Kollektion",
-      href: "/collection#single-pet",
-      alt: isEn ? "Single pet portrait example" : "Beispiel eines Einzeltier-Porträts",
-      src: "/images/Choose Your Style-single pet.png",
-      accent: "var(--berry)",
-      shadowColor: "var(--berry)",
-      rotate: -1,
-    },
-    {
-      key: "multi",
-      kicker: isEn ? "Multi Pet" : "Mehrere Tiere",
-      title: isEn ? "Multi Pet" : "Mehrere Tiere",
-      body: isEn ? "Your whole crew together." : "Ihre ganze Bande – gemeinsam auf einem Bild.",
-      cta: isEn ? "View collection" : "Zur Kollektion",
-      href: "/collection#multi-pet",
-      alt: isEn ? "Multi pet portrait example" : "Beispiel eines Mehrtier-Porträts",
-      src: "/images/Choose Your Style-multi pet.jpg",
-      accent: "var(--plum)",
-      shadowColor: "var(--plum)",
-      rotate: 1,
-    },
-  ];
-
-  const boxItems = isEn
-    ? [
-        {
-          n: "1",
-          title: "Custom 3D Acrylic Portrait",
-          text: "Hand-painted in 6 distinct layers for vivid depth and detail.",
-          color: "var(--plum)",
-          numColor: "#fff",
-        },
-        {
-          n: "2",
-          title: "Premium Display Stand",
-          text: "A wooden or acrylic easel designed for instant display.",
-          color: "var(--plum-badge)",
-          numColor: "#fff",
-        },
-        {
-          n: "3",
-          title: "Thank-You Card & Gift Packaging",
-          text: "Warm Fuzzy Berry card carefully packed in gift-ready protection.",
-          color: "var(--berry)",
-          numColor: "#fff",
-        },
-      ]
-    : [
-        {
-          n: "1",
-          title: "Individuelles 3D-Acrylporträt",
-          text: "In 6 einzelnen Schichten von Hand gemalt – für lebendige Tiefe und viele Details.",
-          color: "var(--plum)",
-          numColor: "#fff",
-        },
-        {
-          n: "2",
-          title: "Hochwertiger Aufsteller",
-          text: "Ein Ständer aus Holz oder Acryl – Ihr Porträt ist sofort ausgestellt.",
-          color: "var(--plum-badge)",
-          numColor: "#fff",
-        },
-        {
-          n: "3",
-          title: "Dankeskarte & Geschenkverpackung",
-          text: "Eine persönliche Karte von Fuzzy Berry, sicher und geschenkfertig verpackt.",
-          color: "var(--berry)",
-          numColor: "#fff",
-        },
-      ];
+  const en = lang === "en";
 
   return (
-    <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable}`}>
+    <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable} ${logoFont.variable}`}>
       <SiteNav t={t} lang={lang} onLangChange={setLang} current="home" hideCtaOnMobile />
 
-      <section className={styles.heroGrid}>
-        <div className={styles.heroText}>
-          <p className={siteStyles.kicker}>{t.heroKicker}</p>
-          <h1 className={styles.heroTitle} data-nofit>
-            {t.heroTitleA} <span style={{ color: "var(--berry)" }}>{t.heroTitleB}</span>
+      <section className={`${rd.wrap} ${rd.split}`} style={{ paddingTop: 28, paddingBottom: 72 }}>
+        <div>
+          <p className={rd.kicker}>{en ? "Hand-painted · 6 layers of acrylic" : "Handgemalt · 6 Schichten Acryl"}</p>
+          <h1 className={rd.h1} data-nofit>
+            {en
+              ? "Your pet, hand\u2011painted on six layers of acrylic."
+              : "Ihr Haustier, von Hand gemalt auf sechs Schichten Acryl."}
           </h1>
-          <p className={styles.heroPriceLine}>{t.heroPriceLine}</p>
-          <ChristmasCountdown lang={lang} />
-          <p className={styles.heroBody}>{t.heroBody}</p>
-          <div className={styles.heroActions}>
-            <Link
-              href="/checkout"
-              className={`${siteStyles.btn} ${siteStyles.btnPrimary} ${styles.heroCta}`}
-            >
-              {t.startPortrait} →
-            </Link>
-          </div>
-          <AskFirst lang={lang} />
-        </div>
-
-        <div className={styles.heroVideoCol}>
-          <video
-            ref={heroVideoRef}
-            src="/video/pet-layers-720.mp4"
-              poster="/video/pet-layers-poster.jpg"
-            className={styles.heroVideoLarge}
-            autoPlay
-            loop
-            muted
-            playsInline
-            webkit-playsinline="true"
-            preload="auto"
-            disableRemotePlayback
-            aria-label={isEn ? "A pet portrait brought to life on acrylic" : "Ein Tierporträt, auf Acryl zum Leben erweckt"}
-          />
-          <div className={styles.heroStickerFloat}>{t.heroSticker}</div>
-        </div>
-      </section>
-
-      <div className={siteStyles.stripe} />
-
-      <section className={`${styles.section} ${styles.baSection}`}>
-        <p className={siteStyles.kicker} style={{ textAlign: "center", display: "block" }}>
-          {t.baKicker}
-        </p>
-        <h2 className={`${styles.sectionTitle} ${styles.sectionCentered}`}>{t.baTitle}</h2>
-        <p className={`${styles.sectionSub} ${styles.sectionCentered}`}>{t.baSub}</p>
-        <BeforeAfter isEn={isEn} photoLabel={t.baPhoto} paintedLabel={t.baPainted} />
-      </section>
-
-      <div className={siteStyles.stripe} />
-
-      <Reveal>
-        <section className={`${styles.section} ${styles.mintSection}`}>
-          <div className={styles.splitGrid}>
-            <div className={styles.craftMedia}>
-              <LazyVideo src="/video/art-you-can-feel-720.mp4" poster="/video/art-you-can-feel-poster.jpg" controls className={styles.craftVideo} />
-            </div>
-            <div>
-              <p className={siteStyles.kicker}>{t.craftKicker}</p>
-              <h2 className={styles.craftTitle}>{t.craftTitle}</h2>
-              <p className={styles.craftBody}>{t.craftBody}</p>
-            </div>
-          </div>
-        </section>
-      </Reveal>
-
-      <Reveal>
-        <section className={styles.section}>
-          <p className={siteStyles.kicker} style={{ textAlign: "center", display: "block" }}>
-            {t.styleKicker}
+          <p className={rd.lead} style={{ marginTop: 22, maxWidth: "46ch" }}>
+            {en
+              ? "Each layer is painted on its own, then the layers are stacked. That gives the portrait real depth. All we need from you is one photo."
+              : "Jede Schicht wird einzeln bemalt und dann hintereinander gesetzt. So bekommt das Porträt echte Tiefe. Von Ihnen brauchen wir nur ein Foto."}
           </p>
-          <h2 className={`${styles.sectionTitle} ${styles.sectionCentered}`}>{t.styleTitle}</h2>
-          <p className={`${styles.sectionSub} ${styles.sectionCentered}`}>{t.styleSub}</p>
-          <div className={styles.styleGrid}>
-            {styleCards.map((card) => (
-              <div
-                key={card.key}
-                className={siteStyles.card}
-                style={{
-                  boxShadow: `0 6px 18px color-mix(in srgb, ${card.shadowColor} 30%, transparent)`,
-                  transform: `rotate(${card.rotate}deg)`,
-                }}
-              >
-                <SiteImage src={card.src} alt={card.alt} className={styles.cardImage} style={{ borderWidth: 2.5 }} />
-                <h3 className={styles.cardTitle} style={{ marginTop: 16 }}>
-                  {card.title}
-                </h3>
-                <p className={styles.cardBody}>{card.body}</p>
-                <Link href={card.href} className={`${siteStyles.btn} ${siteStyles.btnOutline} ${styles.cardCta}`}>
-                  {card.cta} →
-                </Link>
-              </div>
+          <ChristmasCountdown lang={lang} />
+          <ol className={rd.steps}>
+            {(en
+              ? ["Send a photo", "We paint it by hand", "Free shipping to you"]
+              : ["Foto schicken", "Wir malen von Hand", "Kostenlos zu Ihnen"]
+            ).map((step, i) => (
+              <li key={step}>
+                <span className={rd.num}>{i + 1}</span>
+                {step}
+              </li>
             ))}
+          </ol>
+          <div className={rd.btnRow} ref={heroCtaRef}>
+            <Link href="/checkout" className={`${siteStyles.btn} ${siteStyles.btnPrimary}`}>
+              {en ? "Order your portrait" : "Porträt bestellen"}
+            </Link>
+            <a href={WHATSAPP} target="_blank" rel="noopener" className={`${siteStyles.btn} ${siteStyles.btnOutline}`}>
+              {en ? "Ask on WhatsApp first" : "Foto erst per WhatsApp zeigen"}
+            </a>
           </div>
-        </section>
-      </Reveal>
-
-      <div className={siteStyles.stripe} />
-
-      <Reveal>
-        <section className={styles.section}>
-          <div className={styles.splitGrid}>
-            <div>
-              <p className={siteStyles.kicker}>{t.boxKicker}</p>
-              <h2 className={styles.boxTitle}>{t.boxTitle}</h2>
-              <p className={styles.boxSub}>{t.boxSub}</p>
-              <div className={styles.boxItems}>
-                {boxItems.map((item) => (
-                  <div key={item.n} className={styles.boxItem}>
-                    <span
-                      className={styles.boxItemNumber}
-                      style={{ background: item.color, color: item.numColor ?? "var(--ink)" }}
-                    >
-                      {item.n}
-                    </span>
-                    <div>
-                      <p className={styles.boxItemTitle}>{item.title}</p>
-                      <p className={styles.boxItemText}>{item.text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <SiteImage
-              src="/images/Unboxing-v2.png"
-              alt={isEn ? "Unboxing a Fuzzy Berry portrait" : "Auspacken eines Fuzzy-Berry-Porträts"}
-              className={styles.unboxImage}
-              objectPosition="50% 61%"
-              imageStyle={{ transform: "scale(1.02)" }}
+        </div>
+        <div className={rd.heroArt}>
+          <div className={rd.stack}>
+            <video
+              ref={heroVideoRef}
+              src="/video/pet-layers-720.mp4"
+              poster="/video/pet-layers-poster.jpg"
+              className={rd.heroVideo}
+              autoPlay
+              loop
+              muted
+              playsInline
+              webkit-playsinline="true"
+              preload="auto"
+              disableRemotePlayback
+              aria-label={en ? "A pet portrait built up layer by layer on acrylic" : "Ein Tierporträt, Schicht für Schicht auf Acryl"}
             />
           </div>
-        </section>
-      </Reveal>
+        </div>
+      </section>
 
-      <Reveal>
-        <section className={styles.giftSection}>
-          <p className={siteStyles.kicker} style={{ textAlign: "center", display: "block" }}>
-            {t.giftKicker}
+      <TrustStrip lang={lang} />
+
+      <section className={rd.sec}>
+        <div className={`${rd.wrap} ${rd.split}`} style={{ maxWidth: 1160 }}>
+          <div>
+            <BaSlider before="/images/rd/golden-before.webp" after="/images/rd/golden-after-p.webp" lang={lang} />
+          </div>
+          <div>
+            <h2 className={rd.h2} style={{ marginBottom: 16 }}>
+              {en ? "An ordinary phone photo is enough." : "Ein ganz normales Handyfoto reicht."}
+            </h2>
+            <p className={rd.body}>
+              {en
+                ? "Drag the slider across the picture: on the left the photo we were sent, on the right the finished portrait."
+                : "Ziehen Sie den Regler über das Bild: links das Foto, das uns geschickt wurde, rechts das fertige Porträt."}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${rd.sec} ${rd.white}`}>
+        <div className={`${rd.wrap} ${rd.split}`} style={{ maxWidth: 1100 }}>
+          <div className={rd.craftCol}>
+            <LazyVideo
+              src="/video/art-you-can-feel-720.mp4"
+              poster="/video/art-you-can-feel-poster.jpg"
+              controls
+              className={rd.craftVideo}
+            />
+          </div>
+          <div>
+            <p className={rd.kicker}>{en ? "In the studio" : "Im Atelier"}</p>
+            <h2 className={rd.h2} style={{ marginBottom: 18 }}>{en ? "Painted, not printed." : "Gemalt, nicht gedruckt."}</h2>
+            <p className={rd.body}>
+              {en
+                ? "Your photo sits next to the easel. Fur, eyes and nose are painted stroke by stroke with a brush, layer by layer."
+                : "Ihr Foto liegt neben der Staffelei. Fell, Augen und Schnauze entstehen Strich für Strich mit dem Pinsel, Schicht für Schicht."}
+            </p>
+            <ol className={`${rd.steps} ${rd.stepsCol}`}>
+              {(en
+                ? ["Real acrylic paint. No print, no AI", "About three weeks of handwork", "You see a photo before we ship"]
+                : ["Echte Acrylfarbe, kein Druck, keine KI", "Etwa drei Wochen Handarbeit", "Sie sehen ein Foto, bevor wir versenden"]
+              ).map((step, i) => (
+                <li key={step}>
+                  <span className={rd.num}>{i + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className={rd.sec}>
+        <div className={rd.wrap}>
+          <h2 className={`${rd.h2} ${rd.center}`}>{en ? "Prices" : "Preise"}</h2>
+          <p className={`${rd.small} ${rd.center}`} style={{ margin: "10px 0 44px" }}>
+            {en ? "All prices include shipping." : "Alle Preise inklusive Versand."}
           </p>
-          <h2 className={`${styles.sectionTitle} ${styles.sectionCentered}`}>{t.giftTitle}</h2>
-          <p className={`${styles.sectionSub} ${styles.sectionCentered}`}>{t.giftSub}</p>
-          <div className={styles.giftActions}>
-            <Link href="/gift-card" className={`${siteStyles.btn} ${siteStyles.btnPrimary}`}>
-              {t.giftCta} →
+          <PriceCards lang={lang} />
+          <div className={rd.center} style={{ marginTop: 40 }}>
+            <Link href="/checkout" className={`${siteStyles.btn} ${siteStyles.btnPrimary}`}>
+              {en ? "Order your portrait" : "Porträt bestellen"}
             </Link>
           </div>
-        </section>
-      </Reveal>
+          <PayMarks lang={lang} />
+        </div>
+      </section>
 
-      {instagramPosts.length > 0 && (
-        <>
-          <div className={siteStyles.stripe} />
+      <section className={`${rd.sec} ${rd.tint}`}>
+        <div className={`${rd.wrap} ${rd.split}`} style={{ maxWidth: 1100 }}>
+          <div>
+            <img
+              src="/images/rd/unboxing.webp"
+              alt={en ? "Wrapped portrait with a card" : "Verpacktes Porträt mit Karte"}
+              className={rd.unbox}
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <h2 className={rd.h2} style={{ marginBottom: 16 }}>{en ? "Too close to Christmas?" : "Zu knapp vor Weihnachten?"}</h2>
+            <p className={rd.lead} style={{ marginBottom: 28 }}>
+              {en
+                ? "Give a gift voucher. It arrives by email, right away or on a day you choose, and is valid for three years."
+                : "Verschenken Sie einen Gutschein. Er kommt per E-Mail, sofort oder an einem Wunschtag, und ist drei Jahre gültig."}
+            </p>
+            <Link href="/gift-card" className={`${siteStyles.btn} ${siteStyles.btnPrimary}`}>
+              {en ? "Give a gift voucher" : "Gutschein verschenken"}
+            </Link>
+          </div>
+        </div>
+      </section>
 
-          <Reveal>
-            <section className={styles.section}>
-              <p className={siteStyles.kicker} style={{ textAlign: "center", display: "block" }}>
-                {t.igKicker}
-              </p>
-              <h2 className={`${styles.sectionTitle} ${styles.sectionCentered}`}>{t.igTitle}</h2>
-              <p className={`${styles.sectionSub} ${styles.sectionCentered}`}>{t.igSub}</p>
-              <ExternalGate kind="instagram" href="https://www.instagram.com/fuzzyberry.official/" showLink={false}>
-                <InstagramEmbedGrid posts={instagramPosts} />
-              </ExternalGate>
-              <div className={styles.igFollowWrap}>
-                <a
-                  href="https://www.instagram.com/fuzzyberry.official/"
-                  target="_blank"
-                  rel="noopener"
-                  className={`${siteStyles.btn} ${siteStyles.btnOutline}`}
-                >
-                  {t.igFollowCta} →
-                </a>
-              </div>
-            </section>
-          </Reveal>
-        </>
-      )}
+      <section className={rd.sec}>
+        <div className={rd.narrow}>
+          <h2 className={`${rd.h2} ${rd.center}`} style={{ marginBottom: 30 }}>{en ? "Questions" : "Häufige Fragen"}</h2>
+          <Faq q={en ? "Which photo works best?" : "Welches Foto eignet sich?"} open>
+            {en
+              ? "A sharp photo in daylight where the eyes are clearly visible. Not sure? Send it to us on WhatsApp first. "
+              : "Ein scharfes Foto bei Tageslicht, auf dem die Augen gut zu sehen sind. Wenn Sie unsicher sind, schicken Sie es uns vorher per WhatsApp. "}
+            <Link href="/faqs#photo" className={rd.link}>{en ? "See photo examples →" : "Fotobeispiele ansehen →"}</Link>
+          </Faq>
+          <Faq q={en ? "How long does it take?" : "Wie lange dauert es?"}>
+            {en
+              ? "About three weeks of handwork. Before we ship, you get a photo of your finished portrait. Need it by a certain date? Write to us before you order."
+              : "Etwa drei Wochen Handarbeit. Vor dem Versand bekommen Sie ein Foto Ihres fertigen Porträts. Brauchen Sie es zu einem bestimmten Termin? Schreiben Sie uns vor der Bestellung."}
+          </Faq>
+          <Faq q={en ? "Can I still cancel?" : "Kann ich noch stornieren?"}>
+            {en
+              ? "Yes, with a full refund, as long as we haven't started painting. Once the painting has begun, we can't refund it, because every portrait is one of a kind."
+              : "Ja, mit voller Rückerstattung, solange wir noch nicht mit dem Malen begonnen haben. Danach ist keine Rückerstattung mehr möglich, weil jedes Porträt ein Einzelstück ist."}
+          </Faq>
+          <div className={rd.faq} />
+          <p className={`${rd.body} ${rd.center}`} style={{ marginTop: 30 }}>
+            <Link href="/faqs" className={rd.link}>{en ? "See all questions →" : "Alle Fragen ansehen →"}</Link>
+          </p>
+        </div>
+      </section>
 
-      <div className={styles.stickyCta}>
-        <Link
-          href="/checkout"
-          className={`${siteStyles.btn} ${siteStyles.btnPrimary} ${styles.stickyCtaBtn}`}
-        >
-          {t.startPortrait} →
+      <div className={styles.stickyCta} style={showSticky ? undefined : { transform: "translateY(110%)" }}>
+        <Link href="/checkout" className={`${siteStyles.btn} ${siteStyles.btnPrimary} ${styles.stickyCtaBtn}`}>
+          {en ? "Order your portrait · from €179" : "Porträt bestellen · ab 179 €"}
         </Link>
       </div>
 

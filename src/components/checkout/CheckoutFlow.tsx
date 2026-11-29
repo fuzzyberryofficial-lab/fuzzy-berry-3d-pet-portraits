@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { preconnect } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
-import { Fraunces, Poppins } from "next/font/google";
+import { baloo, poppins, logoFont } from "../site/fonts";
 import styles from "./CheckoutFlow.module.css";
 import ImageUploadSlot from "./ImageUploadSlot";
 import { COLLECTIONS_BASE, FRAME_SWATCHES, PROMO_CODES, type CollectionKey, type FrameColorKey } from "./catalog";
@@ -17,9 +17,8 @@ import { readPreferredLang } from "../site/useLang";
 import AskFirst from "../site/AskFirst";
 import FitHeadings from "../site/FitHeadings";
 import ChristmasCountdown from "../site/ChristmasCountdown";
+import { PhotoGuide } from "../rd/parts";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 interface ShipInfo {
   name: string;
@@ -383,7 +382,7 @@ export default function CheckoutFlow() {
   );
 
   return (
-    <div className={`${styles.page} ${baloo.variable} ${poppins.variable}`}>
+    <div className={`${styles.page} ${baloo.variable} ${poppins.variable} ${logoFont.variable}`}>
       <FitHeadings />
       <nav className={styles.nav}>
         <Link href="/" className={styles.brand}>
@@ -441,7 +440,7 @@ export default function CheckoutFlow() {
                   <div
                     key={key}
                     className={styles.collectionCard}
-                    style={{ boxShadow: selected ? "6px 6px 0 var(--berry)" : "4px 4px 0 var(--ink)" }}
+                    style={{ borderColor: selected ? "var(--berry)" : undefined, boxShadow: selected ? "0 0 0 1px var(--berry)" : "none" }}
                     onClick={() => selectCollection(key)}
                   >
                     <div className={styles.collectionKicker}>{label.kicker}</div>
@@ -650,6 +649,12 @@ export default function CheckoutFlow() {
                   />
                 ) : null,
               )}
+            </div>
+            <div style={{ margin: "4px 0 24px" }}>
+              <p className={styles.fbFieldLabel} style={{ marginBottom: 0 }}>
+                {lang === "en" ? "Which photo works?" : "Welches Foto eignet sich?"}
+              </p>
+              <PhotoGuide lang={lang} />
             </div>
             {!hasPhoto && (
               <p className={styles.promoNote} style={{ marginBottom: 20 }}>

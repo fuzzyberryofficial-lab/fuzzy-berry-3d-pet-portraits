@@ -67,19 +67,20 @@ export default function ChristmasCountdown({ lang, className }: { lang: Lang; cl
     );
   }
 
-  const text =
-    state.kind === "lastDay"
-      ? de
-        ? "Heute ist der letzte Tag: Bis 23:59 bestellen, vor Weihnachten geliefert."
-        : "Today is the last day: order by 11:59 pm for delivery before Christmas."
-      : de
-        ? `Noch ${state.days} ${state.days === 1 ? "Tag" : "Tage"}: bis 1. Dezember bestellen, vor Weihnachten geliefert.`
-        : `${state.days} ${state.days === 1 ? "day" : "days"} left: order by Dec 1 for delivery before Christmas.`;
-
+  // Countdown and last day: one short line, pointing to gift vouchers too.
   return (
     <p className={`${styles.box} ${className ?? ""}`}>
-      <span aria-hidden>🎄</span>
-      <span>{text}</span>
+      <span>
+        <span aria-hidden>🎄 </span>
+        {de ? "Bis 1. Dezember bestellen, vor Weihnachten geliefert" : "Order by Dec 1 for delivery before Christmas"}
+        {" · "}
+        {de ? "Kostenloser Versand" : "Free shipping"}
+        {" · "}
+        <Link href="/gift-card" style={{ fontWeight: 600, textDecoration: "underline" }}>
+          <span aria-hidden>🎁 </span>
+          {de ? "Gutscheine" : "Gift vouchers"}
+        </Link>
+      </span>
     </p>
   );
 }

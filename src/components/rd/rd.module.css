@@ -136,7 +136,7 @@
 
 /* Hero: the layer animation sits on a "stack" of offset sheets. */
 .heroArt {
-  flex: 0 1 430px !important;
+  flex: 0 1 400px !important;
   align-self: flex-start;
   /* room for the offset "layer" sheets so nothing below touches them */
   padding: 0 24px 24px 0;
@@ -163,8 +163,9 @@
 }
 
 .heroVideo {
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+  /* the animation's own shape (720 × 954): show it whole, never crop */
+  aspect-ratio: 720 / 954;
+  object-fit: contain;
   background: #efe9de;
 }
 

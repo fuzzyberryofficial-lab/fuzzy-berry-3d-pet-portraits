@@ -363,8 +363,7 @@
 
 .pill {
   position: absolute;
-  /* bottom corners, so the labels never sit on a face */
-  bottom: 14px;
+  top: 12px;
   background: rgba(255, 255, 255, 0.92);
   padding: 6px 11px;
   border-radius: 999px;

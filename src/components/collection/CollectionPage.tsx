@@ -1,148 +1,119 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Fraunces, Poppins } from "next/font/google";
 import Link from "next/link";
-import Image from "next/image";
+import { baloo, poppins, logoFont } from "../site/fonts";
 import siteStyles from "../site/site.module.css";
-import styles from "./CollectionPage.module.css";
+import rd from "../rd/rd.module.css";
 import SiteNav from "../site/SiteNav";
 import SiteFooter from "../site/SiteFooter";
-import Reveal from "../site/Reveal";
-import SiteImage from "../site/SiteImage";
 import { useLang } from "../site/useLang";
-import { GALLERY_ROTATIONS, MULTI_GALLERY_ITEMS, MULTI_PET_ROWS, SINGLE_GALLERY_ITEMS, SINGLE_PET_ROWS, TR, type GalleryItem } from "./translations";
+import { BaSlider, PayMarks, PriceCards } from "../rd/parts";
+import { TR } from "./translations";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
+// "With or without a frame" section is hidden on purpose (Luna, 2026-11-29):
+// it comes back once she has added her own frame photos.
 
-function Gallery({ items }: { items: GalleryItem[] }) {
-  return (
-    <div className={styles.gallery}>
-      {items.map((item, i) => (
-        <div key={item.src} className={styles.galleryItem} style={{ transform: `rotate(${GALLERY_ROTATIONS[i]}deg)` }}>
-          <SiteImage
-            src={item.src}
-            alt={item.name}
-            className={styles.galleryImage}
-            objectPosition={item.objectPosition}
-            objectFit={item.objectFit}
-            imageStyle={
-              item.transform ? { transform: item.transform } : item.scale ? { transform: `scale(${item.scale})` } : undefined
-            }
-          />
-          <span className={styles.galleryLabel}>{item.name}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
+const SIDE_BY_SIDE = [
+  { src: "p_cats", en: "Two cats · 20 × 20 cm", de: "Zwei Katzen · 20 × 20 cm" },
+  { src: "p_orange", en: "Ginger cat · 20 × 20 cm", de: "Rote Katze · 20 × 20 cm" },
+  { src: "p_desk", en: "Persian cat · 25 × 25 cm", de: "Perserkatze · 25 × 25 cm" },
+  { src: "p_pom", en: "Pomeranian · 20 × 20 cm", de: "Zwergspitz · 20 × 20 cm" },
+];
+
+const GALLERY = [
+  { src: "g3b-34", en: "Rabbit · 25 × 25 cm", de: "Hase · 25 × 25 cm" },
+  { src: "w_framedog-34", en: "Dog · 30 × 30 cm", de: "Hund · 30 × 30 cm" },
+  { src: "w_ragdollfr-34", en: "Ragdoll · 30 × 30 cm", de: "Ragdoll · 30 × 30 cm" },
+  { src: "w_twodogs-34", en: "Two dogs · 20 × 40 cm", de: "Zwei Hunde · 20 × 40 cm" },
+  { src: "g5-34", en: "Two cats · 20 × 30 cm", de: "Zwei Katzen · 20 × 30 cm" },
+  { src: "w_poodle-34", en: "Poodle · 25 × 25 cm", de: "Pudel · 25 × 25 cm" },
+];
+
+const BEFORE_AFTER = [
+  { before: "pom-before-s", after: "pom-after-p", en: "Pomeranian · one pet", de: "Pomeranian · ein Tier" },
+  { before: "golden-before", after: "golden-after-p", en: "Golden Retriever · one pet", de: "Golden Retriever · ein Tier" },
+  { before: "duo-before-s", after: "duo-after-p", en: "Two dogs · 20 × 40 cm", de: "Zwei Hunde · 20 × 40 cm" },
+];
 
 export default function CollectionPage() {
   const [lang, setLang] = useLang();
-  const [showFrameGuide, setShowFrameGuide] = useState(false);
-
   const t = TR[lang];
-  const singleRows = SINGLE_PET_ROWS[lang];
-  const multiRows = MULTI_PET_ROWS[lang];
-
-  useEffect(() => {
-    if (!showFrameGuide) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setShowFrameGuide(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [showFrameGuide]);
+  const en = lang === "en";
 
   return (
-    <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable}`}>
+    <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable} ${logoFont.variable}`}>
       <SiteNav t={t} lang={lang} onLangChange={setLang} current="collection" />
 
-      <section className={styles.hero}>
-        <p className={siteStyles.kicker}>{t.pageKicker}</p>
-        <h1 className={styles.pageTitle}>{t.pageTitle}</h1>
-        <p className={styles.pageSub}>{t.pageSub}</p>
+      <section className={`${rd.wrap} ${rd.center}`} style={{ paddingTop: 56, paddingBottom: 20 }}>
+        <p className={rd.kicker}>{en ? "Collection" : "Kollektion"}</p>
+        <h1 className={rd.h1}>{en ? "Choose who we get to paint." : "Wählen Sie, wen wir malen dürfen."}</h1>
+        <p className={rd.lead} style={{ margin: "20px auto 0", maxWidth: "52ch" }}>
+          {en
+            ? "Every portrait is hand-painted on six layers of acrylic. Prices include shipping; a frame is optional for €20."
+            : "Alle Porträts sind von Hand auf sechs Schichten Acryl gemalt. Preise inklusive Versand, Rahmen optional für 20 €."}
+        </p>
       </section>
 
-      <div className={siteStyles.stripe} />
+      <section id="single-pet" className={rd.sec} style={{ paddingTop: 48 }}>
+        <div id="multi-pet" className={rd.wrap}>
+          <PriceCards lang={lang} />
+          <div className={rd.center} style={{ marginTop: 40 }}>
+            <Link href="/checkout" className={`${siteStyles.btn} ${siteStyles.btnPrimary}`}>
+              {en ? "Order your portrait" : "Porträt bestellen"}
+            </Link>
+          </div>
+          <PayMarks lang={lang} />
+        </div>
+      </section>
 
-      <Reveal>
-        <section id="single-pet" className={`${styles.section} ${styles.sectionNoTop}`}>
-          <h2 className={styles.sectionTitle}>{t.singleTitle}</h2>
-          <p className={styles.sectionSub}>{t.singleSub}</p>
-          <Gallery items={SINGLE_GALLERY_ITEMS} />
-          <table className={siteStyles.table}>
-            <thead>
-              <tr>
-                <th>{t.thType}</th>
-                <th>{t.thSize}</th>
-                <th>{t.thPrice}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {singleRows.map((r, i) => (
-                <tr key={i}>
-                  <td>{r.type}</td>
-                  <td>{r.size}</td>
-                  <td>€{r.price}</td>
-                </tr>
-              ))}
-              <tr>
-                <td colSpan={2} style={{ textAlign: "left", fontStyle: "italic", opacity: 0.8 }}>
-                  + {t.frameAddon}
-                  <button type="button" className={styles.frameGuideLink} onClick={() => setShowFrameGuide(true)}>
-                    🖼️ {t.frameGuideLink}
-                  </button>
-                </td>
-                <td style={{ color: "var(--berry-dark)" }}>€20</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-      </Reveal>
+      <section className={`${rd.sec} ${rd.white}`}>
+        <div className={rd.wrap}>
+          <h2 className={`${rd.h2} ${rd.center}`}>{en ? "Side by side with their portrait" : "Seite an Seite mit ihrem Porträt"}</h2>
+          <p className={`${rd.small} ${rd.center}`} style={{ margin: "10px 0 40px" }}>
+            {en ? "Our customers' pets, sitting beside their portraits." : "Die Tiere unserer Kunden, direkt neben ihrem Porträt."}
+          </p>
+          <div className={rd.grid4p}>
+            {SIDE_BY_SIDE.map((p) => (
+              <figure key={p.src}>
+                <img src={`/images/rd/${p.src}.webp`} alt={en ? p.en : p.de} loading="lazy" />
+                <figcaption className={rd.figcap}>{en ? p.en : p.de}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <Reveal>
-        <section id="multi-pet" className={styles.section}>
-          <h2 className={styles.sectionTitle}>{t.multiTitle}</h2>
-          <p className={styles.sectionSub}>{t.multiSub}</p>
-          <Gallery items={MULTI_GALLERY_ITEMS} />
-          <table className={siteStyles.table}>
-            <thead>
-              <tr>
-                <th>{t.thType}</th>
-                <th>{t.thSize}</th>
-                <th>{t.thPrice}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {multiRows.map((r, i) => (
-                <tr key={i}>
-                  <td>{r.type}</td>
-                  <td>{r.size}</td>
-                  <td>€{r.price}</td>
-                </tr>
-              ))}
-              <tr>
-                <td colSpan={2} style={{ textAlign: "left", fontStyle: "italic", opacity: 0.8 }}>
-                  + {t.frameAddon}
-                  <button type="button" className={styles.frameGuideLink} onClick={() => setShowFrameGuide(true)}>
-                    🖼️ {t.frameGuideLink}
-                  </button>
-                </td>
-                <td style={{ color: "var(--berry-dark)" }}>€20</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-      </Reveal>
+      <section className={rd.sec}>
+        <div className={rd.wrap}>
+          <h2 className={`${rd.h2} ${rd.center}`}>{en ? "Portraits we have painted" : "Porträts, die wir gemalt haben"}</h2>
+          <p className={`${rd.small} ${rd.center}`} style={{ margin: "10px 0 40px" }}>
+            {en ? "Real photos of our work, no renderings." : "Echte Fotos unserer Arbeiten, keine Renderings."}
+          </p>
+          <div className={rd.gallery}>
+            {GALLERY.map((p) => (
+              <figure key={p.src}>
+                <img src={`/images/rd/${p.src}.webp`} alt={en ? p.en : p.de} loading="lazy" />
+                <figcaption className={rd.figcap}>{en ? p.en : p.de}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <section className={styles.ctaSection}>
-        <h2 className={styles.ctaTitle}>{t.ctaTitle}</h2>
-        <p className={styles.ctaSub}>{t.ctaSub}</p>
-        <Link href="/checkout" className={`${siteStyles.btn} ${siteStyles.btnPrimary}`}>
-          {t.startPortrait}
-        </Link>
+      <section className={`${rd.sec} ${rd.white}`}>
+        <div className={rd.wrap}>
+          <h2 className={`${rd.h2} ${rd.center}`} style={{ marginBottom: 40 }}>
+            {en ? "From photo to portrait" : "Vom Foto zum Porträt"}
+          </h2>
+          <div className={rd.grid3}>
+            {BEFORE_AFTER.map((b) => (
+              <div key={b.before}>
+                <BaSlider before={`/images/rd/${b.before}.webp`} after={`/images/rd/${b.after}.webp`} lang={lang} />
+                <p className={rd.small} style={{ marginTop: 10 }}>{en ? b.en : b.de}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <SiteFooter
@@ -155,28 +126,6 @@ export default function CollectionPage() {
           { href: "/policies#returns", label: t.returns },
         ]}
       />
-
-      {showFrameGuide && (
-        <div className={styles.frameGuideOverlay} onClick={() => setShowFrameGuide(false)}>
-          <button
-            type="button"
-            className={styles.frameGuideCloseBtn}
-            onClick={() => setShowFrameGuide(false)}
-            aria-label={t.frameGuideClose}
-          >
-            ×
-          </button>
-          <div className={styles.frameGuideImageWrap} onClick={(e) => e.stopPropagation()}>
-            <Image
-              src={lang === "de" ? "/images/frame-color-guide-de.webp" : "/images/frame-color-guide.jpg"}
-              alt={t.frameGuideTitle}
-              fill
-              sizes="100vw"
-              style={{ objectFit: "contain" }}
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 }

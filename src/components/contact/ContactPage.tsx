@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Fraunces, Poppins } from "next/font/google";
+import { baloo, poppins, logoFont } from "../site/fonts";
 import siteStyles from "../site/site.module.css";
 import styles from "./ContactPage.module.css";
 import SiteNav from "../site/SiteNav";
@@ -11,8 +11,6 @@ import SocialIcons from "../site/SocialIcons";
 import { useLang } from "../site/useLang";
 import { TR } from "./translations";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 const WEB3FORMS_ACCESS_KEY = "fa49818e-4ccc-4fff-b623-0c76d8bf6024";
 
@@ -48,7 +46,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable}`}>
+    <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable} ${logoFont.variable}`}>
       <SiteNav t={t} lang={lang} onLangChange={setLang} current="contact" />
 
       <section className={styles.grid}>

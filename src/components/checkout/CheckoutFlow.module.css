@@ -714,3 +714,34 @@
   font-weight: 600;
   color: var(--plum-badge, #2436a3);
 }
+
+/* Same EN | DE switch as the rest of the site */
+.langSwitch {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  gap: 0;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.langPill {
+  background: transparent;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 15px;
+  color: var(--soft);
+  padding: 4px 6px;
+  border-radius: 0;
+}
+
+.langPillActive {
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.langPill + .langPill {
+  border-left: 1px solid #c9c3b6;
+  padding-left: 9px;
+  margin-left: 3px;
+  line-height: 1;
+}

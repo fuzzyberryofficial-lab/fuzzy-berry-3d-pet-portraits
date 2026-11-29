@@ -812,3 +812,16 @@
 .page a.btnOutline {
   color: var(--berry);
 }
+
+/* EN | DE: thin vertical bar between the two languages */
+.langSwitch {
+  align-items: center;
+}
+
+.langPill + .langPill {
+  border-left: 1px solid #c9c3b6;
+  border-radius: 0;
+  padding-left: 9px;
+  margin-left: 3px;
+  line-height: 1;
+}

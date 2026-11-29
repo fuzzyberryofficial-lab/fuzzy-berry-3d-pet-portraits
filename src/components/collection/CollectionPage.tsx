@@ -30,8 +30,8 @@ const GALLERY = [
 ];
 
 const BEFORE_AFTER = [
-  { before: "pom-before-w", after: "pom-after-w", en: "Pomeranian · one pet", de: "Pomeranian · ein Tier" },
-  { before: "golden-before-w", after: "golden-after-w", en: "Golden Retriever · one pet", de: "Golden Retriever · ein Tier" },
+  { before: "pom-before-w", after: "pom-after-w", en: "Pomeranian · 20 × 20 cm", de: "Zwergspitz · 20 × 20 cm" },
+  { before: "golden-before-w", after: "golden-after-w", en: "Golden Retriever · 30 × 30 cm", de: "Golden Retriever · 30 × 30 cm" },
   { before: "duo-before-w", after: "duo-after-w", en: "Two dogs · 20 × 40 cm", de: "Zwei Hunde · 20 × 40 cm" },
 ];
 

@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { baloo, poppins, logoFont } from "../site/fonts";
 import Link from "next/link";
 import siteStyles from "../site/site.module.css";
-import styles from "./HomePage.module.css";
 import rd from "../rd/rd.module.css";
 import SiteNav from "../site/SiteNav";
 import SiteFooter from "../site/SiteFooter";
@@ -19,17 +18,6 @@ import { TR } from "./translations";
 export default function HomePage({ instagramPosts }: { instagramPosts: string[] }) {
   const [lang, setLang] = useLang();
   const heroVideoRef = useRef<HTMLVideoElement>(null);
-  // Sticky "order" bar on phones: only once the hero buttons have scrolled away,
-  // so it never sits on top of the headline.
-  const heroCtaRef = useRef<HTMLDivElement>(null);
-  const [showSticky, setShowSticky] = useState(false);
-  useEffect(() => {
-    const el = heroCtaRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([entry]) => setShowSticky(!entry.isIntersecting && entry.boundingClientRect.top < 0));
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
   useEffect(() => {
     // Belt-and-suspenders autoplay. The muted/autoPlay attributes alone can
     // still miss the browser's autoplay window (React hydration timing, the
@@ -119,7 +107,7 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
               </li>
             ))}
           </ol>
-          <div className={rd.btnRow} ref={heroCtaRef}>
+          <div className={rd.btnRow}>
             <Link href="/checkout" className={`${siteStyles.btn} ${siteStyles.btnPrimary}`}>
               {en ? "Order your portrait" : "Porträt bestellen"}
             </Link>
@@ -267,12 +255,6 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
         </div>
       </section>
 
-      <div className={styles.stickyCta} style={showSticky ? undefined : { transform: "translateY(110%)" }}>
-        <Link href="/checkout" className={`${siteStyles.btn} ${siteStyles.btnPrimary} ${styles.stickyCtaBtn}`}>
-          {en ? "Order your portrait · from €179" : "Porträt bestellen · ab 179 €"}
-        </Link>
-      </div>
-
       <SiteFooter
         social
         links={[
@@ -284,7 +266,6 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
           { href: "/policies#returns", label: t.returns },
         ]}
       />
-      <div className={styles.stickyCtaSpacer} />
     </div>
   );
 }

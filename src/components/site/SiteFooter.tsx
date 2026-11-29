@@ -2,6 +2,7 @@ import Link from "next/link";
 import styles from "./site.module.css";
 import SocialIcons from "./SocialIcons";
 import CookieSettingsButton from "./CookieSettingsButton";
+import FloatingContact from "./FloatingContact";
 
 interface FooterLink {
   href: string;
@@ -11,10 +12,13 @@ interface FooterLink {
 interface SiteFooterProps {
   links: FooterLink[];
   social?: boolean;
+  /** Floating WhatsApp (+ "Order" bar on phones). Off for pages like the gift recipient page. */
+  floating?: boolean;
 }
 
-export default function SiteFooter({ links, social }: SiteFooterProps) {
+export default function SiteFooter({ links, social, floating = true }: SiteFooterProps) {
   return (
+    <>
     <footer className={styles.footer}>
       <span className={styles.footerBrand}>© 2026 Fuzzy Berry</span>
       <div className={styles.footerLinks}>
@@ -27,5 +31,7 @@ export default function SiteFooter({ links, social }: SiteFooterProps) {
       </div>
       {social && <SocialIcons className={styles.footerSocial} />}
     </footer>
+    {floating && <FloatingContact />}
+    </>
   );
 }

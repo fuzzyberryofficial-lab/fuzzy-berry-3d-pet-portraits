@@ -105,14 +105,20 @@ export default function CollectionPage() {
           <h2 className={`${rd.h2} ${rd.center}`} style={{ marginBottom: 40 }}>
             {en ? "From photo to portrait" : "Vom Foto zum Porträt"}
           </h2>
-          <div className={rd.grid3}>
-            {BEFORE_AFTER.map((b) => (
+          <div className={rd.grid2}>
+            {BEFORE_AFTER.slice(0, 2).map((b) => (
               <div key={b.before}>
                 <BaSlider before={`/images/rd/${b.before}.webp`} after={`/images/rd/${b.after}.webp`} lang={lang} />
                 <p className={rd.small} style={{ marginTop: 10 }}>{en ? b.en : b.de}</p>
               </div>
             ))}
           </div>
+          {BEFORE_AFTER.slice(2).map((b) => (
+            <div key={b.before} className={rd.wideOne}>
+              <BaSlider before={`/images/rd/${b.before}.webp`} after={`/images/rd/${b.after}.webp`} lang={lang} wide />
+              <p className={rd.small} style={{ marginTop: 10 }}>{en ? b.en : b.de}</p>
+            </div>
+          ))}
         </div>
       </section>
 

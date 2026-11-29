@@ -7,11 +7,22 @@ import type { Lang } from "../site/navTypes";
 
 export const WHATSAPP = "https://wa.me/4368864706201";
 
-export function BaSlider({ before, after, lang }: { before: string; after: string; lang: Lang }) {
+export function BaSlider({
+  before,
+  after,
+  lang,
+  wide,
+}: {
+  before: string;
+  after: string;
+  lang: Lang;
+  /** landscape box (6:5) for wide photos such as two pets side by side */
+  wide?: boolean;
+}) {
   const [pos, setPos] = useState(50);
   const en = lang === "en";
   return (
-    <div className={s.ba}>
+    <div className={`${s.ba} ${wide ? s.baWide : ""}`}>
       <img src={after} alt={en ? "Finished portrait" : "Fertiges Porträt"} loading="lazy" />
       <img
         src={before}

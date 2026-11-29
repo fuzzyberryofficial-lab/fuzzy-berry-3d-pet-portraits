@@ -276,6 +276,34 @@
 }
 
 /* Before / after slider */
+.ba.baWide {
+  aspect-ratio: 6 / 5;
+}
+
+.ba.baWide img:last-of-type {
+  /* the original photo fills the wide box; the portrait stays whole */
+  object-fit: cover;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.wideOne {
+  max-width: 860px;
+  margin: 40px auto 0;
+}
+
+@media (max-width: 760px) {
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 .ba {
   position: relative;
   aspect-ratio: 4 / 5;

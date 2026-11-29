@@ -745,3 +745,39 @@
   margin-left: 3px;
   line-height: 1;
 }
+
+/* Mobile readability: plain sans-serif for small UI text and buttons */
+.stepsRow,
+.stepPill,
+.fbBtn,
+.collectionKicker,
+.collectionFrom {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+.collectionKicker {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.fbBtn {
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .stepsRow {
+    flex-wrap: nowrap;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .stepPill {
+    padding: 5px 9px;
+    white-space: nowrap;
+  }
+
+  .collectionGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

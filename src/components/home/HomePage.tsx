@@ -133,7 +133,7 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
             <video
               ref={heroVideoRef}
               src="/video/pet-layers-720.mp4"
-              poster="/video/pet-layers-poster.jpg"
+              poster="/video/pet-layers-poster.jpg?v=2"
               className={rd.heroVideo}
               autoPlay
               loop

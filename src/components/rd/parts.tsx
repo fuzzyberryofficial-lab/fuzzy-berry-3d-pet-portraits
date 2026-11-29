@@ -43,13 +43,13 @@ export function TrustStrip({ lang }: { lang: Lang }) {
       ? [
           ["Photo before shipping", "You see your finished portrait first."],
           ["Full refund", "until we start painting."],
-          ["See them in person", "at 's Fachl in Frankfurt."],
+          ["See them in person", "in Frankfurt and Munich."],
           ["Real people answer", "Luna and Max, on WhatsApp."],
         ]
       : [
           ["Foto vor dem Versand", "Sie sehen Ihr Porträt zuerst."],
           ["Volle Rückerstattung", "bis wir mit dem Malen beginnen."],
-          ["Live ansehen", "bei 's Fachl in Frankfurt."],
+          ["Live ansehen", "in Frankfurt und München."],
           ["Persönlich erreichbar", "Luna und Max, per WhatsApp."],
         ];
   return (

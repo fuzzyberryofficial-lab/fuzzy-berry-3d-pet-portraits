@@ -83,7 +83,7 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
     <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable} ${logoFont.variable}`}>
       <SiteNav t={t} lang={lang} onLangChange={setLang} current="home" hideCtaOnMobile />
 
-      <section className={`${rd.wrap} ${rd.split}`} style={{ paddingTop: 40, paddingBottom: 72 }}>
+      <section className={`${rd.wrap} ${rd.split}`} style={{ paddingTop: 28, paddingBottom: 72 }}>
         <div>
           <p className={rd.kicker}>{en ? "Hand-painted · 6 layers of acrylic" : "Handgemalt · 6 Schichten Acryl"}</p>
           <h1 className={rd.h1} data-nofit>

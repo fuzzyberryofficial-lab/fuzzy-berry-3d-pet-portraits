@@ -137,6 +137,9 @@
 /* Hero: the layer animation sits on a "stack" of offset sheets. */
 .heroArt {
   flex: 0 1 430px !important;
+  align-self: flex-start;
+  /* room for the offset "layer" sheets so nothing below touches them */
+  padding: 0 24px 24px 0;
 }
 
 .stack {
@@ -512,9 +515,6 @@
     gap: 36px;
   }
 
-  .stack {
-    margin-right: 24px;
-  }
 
   .heroArt {
     order: -1;

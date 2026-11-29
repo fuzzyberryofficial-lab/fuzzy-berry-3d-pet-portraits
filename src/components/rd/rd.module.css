@@ -280,8 +280,8 @@
   aspect-ratio: 6 / 5;
 }
 
-.ba.baWide img:last-of-type {
-  /* the original photo fills the wide box; the portrait stays whole */
+.ba.baWide img {
+  /* wide images are prepared at exactly 6:5 with the whole photo inside */
   object-fit: cover;
 }
 

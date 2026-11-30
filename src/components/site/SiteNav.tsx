@@ -15,18 +15,17 @@ interface SiteNavProps {
   hideCtaOnMobile?: boolean;
 }
 
-const LINKS: { key: NavPage; href: string; en: string; de: string }[] = [
-  { key: "collection", href: "/collection", en: "Collection", de: "Kollektion" },
-  { key: "gift", href: "/gift-card", en: "Gift voucher", de: "Gutschein" },
-  { key: "about", href: "/about", en: "About", de: "Über uns" },
-  { key: "faqs", href: "/faqs", en: "FAQs", de: "FAQs" },
-  { key: "showroom", href: "/showroom", en: "Showroom", de: "Showroom" },
-  { key: "contact", href: "/contact", en: "Contact", de: "Kontakt" },
+const LINKS: { key: NavPage; href: string; label: keyof NavTranslation }[] = [
+  { key: "home", href: "/", label: "navHome" },
+  { key: "collection", href: "/collection", label: "navCollection" },
+  { key: "gift", href: "/gift-card", label: "navGift" },
+  { key: "about", href: "/about", label: "navAbout" },
+  { key: "faqs", href: "/faqs", label: "navFaqs" },
+  { key: "contact", href: "/contact", label: "navContact" },
+  { key: "showroom", href: "/showroom", label: "navShowroom" },
 ];
 
-const HOME = { key: "home" as NavPage, href: "/", en: "Home", de: "Startseite" };
-
-export default function SiteNav({ lang, onLangChange, current }: SiteNavProps) {
+export default function SiteNav({ t, lang, onLangChange, current, hideCtaOnMobile }: SiteNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -54,20 +53,20 @@ export default function SiteNav({ lang, onLangChange, current }: SiteNavProps) {
             aria-current={link.key === current ? "page" : undefined}
             className={link.key === current ? styles.navLinkCurrent : ""}
           >
-            {link[lang]}
+            {t[link.label]}
           </Link>
         ))}
       </div>
       <LangSwitch lang={lang} onChange={onLangChange} />
       <Link
         href="/checkout"
-        className={`${styles.btn} ${styles.btnPrimary} ${styles.navCtaHideMobile}`}
+        className={`${styles.btn} ${styles.btnPrimary} ${hideCtaOnMobile ? styles.navCtaHideMobile : ""}`}
       >
-        {lang === "de" ? "Bestellen" : "Order"}
+        {t.startPortrait}
       </Link>
       {menuOpen && (
         <div className={styles.mobileMenu}>
-          {[HOME, ...LINKS].map((link) => (
+          {LINKS.map((link) => (
             <Link
               key={link.key}
               href={link.href}
@@ -75,12 +74,9 @@ export default function SiteNav({ lang, onLangChange, current }: SiteNavProps) {
               className={link.key === current ? styles.mobileMenuLinkCurrent : styles.mobileMenuLink}
               onClick={() => setMenuOpen(false)}
             >
-              {link[lang]}
+              {t[link.label]}
             </Link>
           ))}
-          <Link href="/checkout" className={styles.mobileMenuLink} onClick={() => setMenuOpen(false)}>
-            {lang === "de" ? "Porträt bestellen" : "Order your portrait"}
-          </Link>
         </div>
       )}
     </nav>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import FunnelPageView from "@/components/site/FunnelPageView";
 import AnnouncementBar from "@/components/site/AnnouncementBar";
@@ -8,16 +8,14 @@ import ConsentBanner from "@/components/site/ConsentBanner";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "../fonts/geist-var.woff2",
-  weight: "100 900",
+const geistSans = Geist({
   variable: "--font-geist-sans",
+  subsets: ["latin"],
 });
 
-const geistMono = localFont({
-  src: "../fonts/geist-mono-var.woff2",
-  weight: "100 900",
+const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 const DESCRIPTION =

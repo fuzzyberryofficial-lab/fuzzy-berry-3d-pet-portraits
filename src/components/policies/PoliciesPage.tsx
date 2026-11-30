@@ -1,6 +1,6 @@
 "use client";
 
-import { baloo, poppins, logoFont } from "../site/fonts";
+import { Fraunces, Poppins } from "next/font/google";
 import Link from "next/link";
 import siteStyles from "../site/site.module.css";
 import styles from "./PoliciesPage.module.css";
@@ -8,13 +8,15 @@ import LangSwitch from "../site/LangSwitch";
 import { useLang } from "../site/useLang";
 import { TR } from "./translations";
 
+const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 export default function PoliciesPage() {
   const [lang, setLang] = useLang();
   const t = TR[lang];
 
   return (
-    <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable} ${logoFont.variable}`}>
+    <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable}`}>
       <nav className={siteStyles.navStatic}>
         <Link href="/" className={siteStyles.brand} style={{ fontSize: 32 }}>
           <span className={siteStyles.brandFuzzy}>Fuzzy</span> <span className={siteStyles.brandBerry}>Berry</span>

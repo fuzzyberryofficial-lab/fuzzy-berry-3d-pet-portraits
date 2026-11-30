@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { poppins } from "./fonts";
+import { Fraunces } from "next/font/google";
 import { useLang } from "./useLang";
 import type { AnnouncementSettings } from "@/lib/adminData";
 import styles from "./AnnouncementBar.module.css";
 
+const baloo = Fraunces({ subsets: ["latin"], weight: ["700"], variable: "--font-baloo-announce" });
 
 const DISMISS_KEY = "fb_announcement_dismissed";
 
@@ -46,7 +47,7 @@ export default function AnnouncementBarClient({ settings }: { settings: Announce
 
   return (
     <div
-      className={`${styles.bar} ${poppins.variable}`}
+      className={`${styles.bar} ${baloo.variable}`}
       style={{ background: settings.bgColor, color: settings.textColor }}
     >
       <p className={styles.text}>{text}</p>

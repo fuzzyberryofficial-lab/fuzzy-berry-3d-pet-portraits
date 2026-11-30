@@ -44,8 +44,6 @@ export interface FaqItem {
   summary: string;
   bullets: string[];
   process?: ProcessStepItem[];
-  /** Show the good/bad photo examples under this answer. */
-  photoGuide?: boolean;
 }
 
 export interface FaqGroup {
@@ -91,7 +89,6 @@ export const FAQ_EN: FaqGroup[] = [
       },
       {
         q: "How do I choose the best photo for my custom portrait?",
-        photoGuide: true,
         summary: "Bright, clear, close-up photos work best!",
         bullets: [
           "Natural light & sharp focus: Crisp details in their eyes and fur.",
@@ -223,7 +220,6 @@ export const FAQ_DE: FaqGroup[] = [
       },
       {
         q: "Welches Foto eignet sich am besten für mein Porträt?",
-        photoGuide: true,
         summary: "Helle, scharfe Nahaufnahmen funktionieren am besten!",
         bullets: [
           "Natürliches Licht und scharfer Fokus: Augen und Fell sind klar erkennbar.",

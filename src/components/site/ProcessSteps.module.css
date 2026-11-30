@@ -40,7 +40,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid var(--line);
+  border: 2.5px solid var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,7 +68,7 @@
 
 .stepTitle {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 400;
+  font-weight: 700;
   font-size: 15px;
 }
 

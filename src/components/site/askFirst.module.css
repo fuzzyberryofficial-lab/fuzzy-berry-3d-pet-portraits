@@ -2,7 +2,7 @@
   margin: 14px 0 0;
   padding: 12px 14px;
   border: 1.5px dashed var(--ink, #332f2a);
-  border-radius: 6px;
+  border-radius: 14px;
   background: #fffcf7;
   max-width: 460px;
 }

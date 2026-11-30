@@ -16,9 +16,9 @@
 
 .slider {
   position: relative;
-  border-radius: 6px;
+  border-radius: 18px;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 2px solid var(--ink);
   user-select: none;
 }
 
@@ -54,7 +54,7 @@
   height: 38px;
   border-radius: 50%;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -83,7 +83,7 @@
 
 .label {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 400;
+  font-weight: 700;
   font-size: 12px;
   line-height: 1;
   letter-spacing: 0.04em;
@@ -91,7 +91,7 @@
   white-space: nowrap;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--ink);
   color: var(--ink);
 }
 
@@ -101,7 +101,6 @@
 
 .labelPainted {
   background: var(--plum);
-  color: #fff;
 }
 
 .hint {
@@ -140,7 +139,7 @@
 
 .thumbImg {
   border-radius: 12px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--ink);
 }
 
 .thumbOn .thumbImg {
@@ -150,7 +149,7 @@
 
 .thumbName {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 400;
+  font-weight: 700;
   font-size: 12px;
   line-height: 1.2;
   text-align: center;

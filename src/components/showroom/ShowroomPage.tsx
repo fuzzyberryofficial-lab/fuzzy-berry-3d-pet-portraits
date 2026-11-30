@@ -1,6 +1,6 @@
 "use client";
 
-import { baloo, poppins, logoFont } from "../site/fonts";
+import { Fraunces, Poppins } from "next/font/google";
 import siteStyles from "../site/site.module.css";
 import styles from "./ShowroomPage.module.css";
 import SiteNav from "../site/SiteNav";
@@ -9,6 +9,8 @@ import ExternalGate from "../site/ExternalGate";
 import { useLang } from "../site/useLang";
 import { GOOGLE_MAPS_URL, SHOWROOM_ADDRESS, TR } from "./translations";
 
+const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 export default function ShowroomPage() {
   const [lang, setLang] = useLang();
@@ -17,7 +19,7 @@ export default function ShowroomPage() {
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(SHOWROOM_ADDRESS)}&output=embed`;
 
   return (
-    <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable} ${logoFont.variable}`}>
+    <div className={`${siteStyles.page} ${baloo.variable} ${poppins.variable}`}>
       <SiteNav t={t} lang={lang} onLangChange={setLang} current="showroom" />
 
       <div className={styles.wrap}>

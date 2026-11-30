@@ -1,6 +1,6 @@
 "use client";
 
-import { Fraunces, Poppins } from "next/font/google";
+import { baloo, poppins } from "../site/fonts";
 import siteStyles from "../site/site.module.css";
 import styles from "./AboutPage.module.css";
 import SiteNav from "../site/SiteNav";
@@ -9,8 +9,6 @@ import SiteImage from "../site/SiteImage";
 import { useLang } from "../site/useLang";
 import { TR } from "./translations";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 export default function AboutPage() {
   const [lang, setLang] = useLang();

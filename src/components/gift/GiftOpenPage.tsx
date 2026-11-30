@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Fraunces, Poppins } from "next/font/google";
+import { baloo, poppins } from "../site/fonts";
 import Link from "next/link";
 import siteStyles from "../site/site.module.css";
 import styles from "./GiftCard.module.css";
@@ -12,8 +12,6 @@ import { TR as HOME_TR } from "../home/translations";
 import GiftReveal, { type RevealVoucher } from "./GiftReveal";
 import { TR } from "./translations";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 type View = "loading" | "ready" | "invalid";
 

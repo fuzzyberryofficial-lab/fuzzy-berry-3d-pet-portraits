@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Fraunces } from "next/font/google";
+import localFont from "next/font/local";
 import { useLang } from "./useLang";
 import type { AnnouncementSettings } from "@/lib/adminData";
 import styles from "./AnnouncementBar.module.css";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["700"], variable: "--font-baloo-announce" });
+const baloo = localFont({ src: "../../fonts/fraunces-var.woff2", weight: "500 800", variable: "--font-baloo-announce" });
 
 const DISMISS_KEY = "fb_announcement_dismissed";
 

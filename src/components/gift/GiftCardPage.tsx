@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Fraunces, Poppins } from "next/font/google";
+import { baloo, poppins } from "../site/fonts";
 import Link from "next/link";
 import siteStyles from "../site/site.module.css";
 import styles from "./GiftCard.module.css";
@@ -15,8 +15,6 @@ import { addDays, berlinToday, isEmail, isValidSendOn, MAX_DAYS_AHEAD } from "@/
 import GiftReveal, { type RevealVoucher } from "./GiftReveal";
 import { TR, PRESET_AMOUNTS, MIN_AMOUNT, MAX_AMOUNT } from "./translations";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 type Status = "idle" | "success" | "cancel";
 

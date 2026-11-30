@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Fraunces, Poppins } from "next/font/google";
+import { baloo, poppins } from "../site/fonts";
 import Link from "next/link";
 import siteStyles from "../site/site.module.css";
 import styles from "./HomePage.module.css";
@@ -18,8 +18,6 @@ import ChristmasCountdown from "../site/ChristmasCountdown";
 import AskFirst from "../site/AskFirst";
 import { TR } from "./translations";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 export default function HomePage({ instagramPosts }: { instagramPosts: string[] }) {
   const [lang, setLang] = useLang();

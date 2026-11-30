@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { preconnect } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
-import { Fraunces, Poppins } from "next/font/google";
+import { baloo, poppins } from "../site/fonts";
 import styles from "./CheckoutFlow.module.css";
 import ImageUploadSlot from "./ImageUploadSlot";
 import { COLLECTIONS_BASE, FRAME_SWATCHES, PROMO_CODES, type CollectionKey, type FrameColorKey } from "./catalog";
@@ -18,8 +18,6 @@ import AskFirst from "../site/AskFirst";
 import FitHeadings from "../site/FitHeadings";
 import ChristmasCountdown from "../site/ChristmasCountdown";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 interface ShipInfo {
   name: string;

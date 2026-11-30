@@ -1,6 +1,6 @@
 "use client";
 
-import { Fraunces, Poppins } from "next/font/google";
+import { baloo, poppins } from "../site/fonts";
 import siteStyles from "../site/site.module.css";
 import styles from "./FaqsPage.module.css";
 import SiteNav from "../site/SiteNav";
@@ -9,8 +9,6 @@ import { useLang } from "../site/useLang";
 import { FAQ_DE, FAQ_EN, TR } from "./translations";
 import ProcessSteps from "../site/ProcessSteps";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 export default function FaqsPage() {
   const [lang, setLang] = useLang();

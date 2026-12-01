@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site/LocalLink";
 import { useEffect, useState } from "react";
 import { useLang } from "./useLang";
 import styles from "./FloatingContact.module.css";

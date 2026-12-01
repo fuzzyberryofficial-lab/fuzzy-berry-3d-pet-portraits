@@ -3,7 +3,7 @@
 import PhotoGuide from "../site/PhotoGuide";
 import { useEffect, useMemo, useState } from "react";
 import { preconnect } from "react-dom";
-import Link from "next/link";
+import Link from "@/components/site/LocalLink";
 import Image from "next/image";
 import { baloo, poppins } from "../site/fonts";
 import styles from "./CheckoutFlow.module.css";

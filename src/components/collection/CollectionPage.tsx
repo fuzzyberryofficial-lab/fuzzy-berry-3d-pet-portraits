@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { baloo, poppins } from "../site/fonts";
-import Link from "next/link";
+import Link from "@/components/site/LocalLink";
 import Image from "next/image";
 import siteStyles from "../site/site.module.css";
 import styles from "./CollectionPage.module.css";

@@ -1,5 +1,6 @@
 "use client";
 
+import PhotoGuide from "../site/PhotoGuide";
 import { useEffect, useMemo, useState } from "react";
 import { preconnect } from "react-dom";
 import Link from "next/link";
@@ -649,6 +650,10 @@ export default function CheckoutFlow() {
                 ) : null,
               )}
             </div>
+            <details className={styles.photoGuideBox}>
+              <summary>{lang === "en" ? "Which photo works best?" : "Welches Foto eignet sich?"}</summary>
+              <PhotoGuide lang={lang} />
+            </details>
             {!hasPhoto && (
               <p className={styles.promoNote} style={{ marginBottom: 20 }}>
                 {t.photoOptionalNote}

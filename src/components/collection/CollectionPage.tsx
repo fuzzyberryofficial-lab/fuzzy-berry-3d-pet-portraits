@@ -151,7 +151,7 @@ export default function CollectionPage() {
 
       <section className={styles.hero}>
         <p className={siteStyles.kicker}>{en ? "Collection" : "Kollektion"}</p>
-        <h1 className={styles.pageTitle}>{en ? "Choose who we get to paint." : "Wählen Sie, wen wir malen dürfen."}</h1>
+        <h1 className={styles.pageTitle} data-nofit>{en ? "Choose who we get to paint." : "Wählen Sie, wen wir malen dürfen."}</h1>
         <p className={styles.pageSub}>
           {en
             ? "Every portrait is hand-painted on six layers of acrylic. Prices include shipping, a frame is optional for €20."

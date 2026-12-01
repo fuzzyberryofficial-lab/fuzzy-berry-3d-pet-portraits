@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import FunnelPageView from "@/components/site/FunnelPageView";
 import AnnouncementBar from "@/components/site/AnnouncementBar";
 import MetaPixel from "@/components/site/MetaPixel";
 import ConsentBanner from "@/components/site/ConsentBanner";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "../fonts/geist-var.woff2",
+  weight: "100 900",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "../fonts/geist-mono-var.woff2",
+  weight: "100 900",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
 const DESCRIPTION =
@@ -71,6 +74,7 @@ export default function RootLayout({
         <AnnouncementBar />
         {children}
         <Analytics />
+        <FunnelPageView />
         <ConsentBanner />
       </body>
     </html>

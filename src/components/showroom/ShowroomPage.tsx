@@ -1,6 +1,6 @@
 "use client";
 
-import { Fraunces, Poppins } from "next/font/google";
+import { baloo, poppins } from "../site/fonts";
 import siteStyles from "../site/site.module.css";
 import styles from "./ShowroomPage.module.css";
 import SiteNav from "../site/SiteNav";
@@ -9,8 +9,6 @@ import ExternalGate from "../site/ExternalGate";
 import { useLang } from "../site/useLang";
 import { GOOGLE_MAPS_URL, SHOWROOM_ADDRESS, TR } from "./translations";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 export default function ShowroomPage() {
   const [lang, setLang] = useLang();

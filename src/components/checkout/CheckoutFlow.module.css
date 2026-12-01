@@ -710,3 +710,38 @@
   font-weight: 600;
   color: var(--plum-badge, #2436a3);
 }
+
+/* Phones: the four steps fit on one line, and the two collection cards
+   stack so their text isn't squeezed into narrow columns. */
+@media (max-width: 480px) {
+  .stepsRow {
+    flex-wrap: nowrap;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .stepPill {
+    padding: 5px 9px;
+    white-space: nowrap;
+  }
+
+  .collectionGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.photoGuideBox {
+  margin: 4px 0 24px;
+  border: 2px dashed var(--ink);
+  border-radius: 14px;
+  padding: 12px 16px;
+  background: var(--surface);
+}
+
+.photoGuideBox summary {
+  cursor: pointer;
+  font-family: var(--font-baloo), sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}

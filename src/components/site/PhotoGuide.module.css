@@ -1,0 +1,49 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.grid figure {
+  margin: 0;
+}
+
+.grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+}
+
+.ok img {
+  box-shadow: 3px 3px 0 #2c7a4b;
+}
+
+.grid figcaption {
+  font-size: 13px;
+  margin-top: 8px;
+  line-height: 1.4;
+  color: #6b655c;
+}
+
+.grid figcaption b {
+  display: block;
+  color: var(--ink);
+}
+
+.ok figcaption b {
+  color: #2c7a4b;
+}
+
+.no figcaption b {
+  color: #b23b2c;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

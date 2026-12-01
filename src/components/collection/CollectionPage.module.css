@@ -1,100 +1,325 @@
+/* Collection page: V2 layout (price cards, side by side, gallery, before/after)
+   drawn in the V1 look (ink borders, offset shadows, Baloo headings). */
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.center {
+  text-align: center;
+}
+
 .hero {
-  padding: 72px 8vw 24px;
+  padding: 64px 24px 24px;
+  text-align: center;
 }
 
 .pageTitle {
   font-family: var(--font-baloo), sans-serif;
   font-weight: 800;
-  font-size: 42px;
-  margin: 0 0 12px;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.08;
+  margin: 0 auto 16px;
+  max-width: 18ch;
 }
 
 .pageSub {
-  opacity: 0.75;
-  max-width: 60ch;
-  font-size: 17px;
+  opacity: 0.8;
+  max-width: 52ch;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.6;
 }
 
 .section {
-  padding: 72px 8vw;
+  padding: 64px 0;
 }
 
-.sectionNoTop {
-  padding-top: 40px;
-}
-
-.sectionTitle {
-  font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
-  margin: 0 0 8px;
-  font-size: 30px;
-}
-
-.sectionSub {
-  opacity: 0.75;
-  margin-bottom: 28px;
-  max-width: 60ch;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-bottom: 36px;
-}
-
-@media (max-width: 1024px) {
-  .gallery {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .gallery {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-.galleryItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.galleryImage {
-  width: 100%;
-  aspect-ratio: 1.4;
-}
-
-.galleryLabel {
-  font-family: var(--font-baloo), sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  background: var(--surface);
-  border: 2.5px solid var(--ink);
-  border-radius: 999px;
-  padding: 4px 16px;
-}
-
-.ctaSection {
-  padding: 72px 8vw;
-  text-align: center;
+.tinted {
   background: var(--mint);
   border-top: 3px solid var(--ink);
   border-bottom: 3px solid var(--ink);
 }
 
-.ctaTitle {
+.sectionTitle {
   font-family: var(--font-baloo), sans-serif;
   font-weight: 800;
-  margin: 0 0 12px;
-  font-size: 32px;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.12;
+  margin: 0 0 8px;
+  text-align: center;
 }
 
-.ctaSub {
-  opacity: 0.8;
-  margin-bottom: 24px;
+.sectionSub {
+  opacity: 0.75;
+  text-align: center;
+  margin: 0 0 36px;
+}
+
+/* Price cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  color: var(--ink) !important;
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.cardIn {
+  padding: 20px 22px 22px;
+}
+
+.cardTitle {
+  font-family: var(--font-baloo), sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.row b {
+  font-family: var(--font-baloo), sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--sun);
+  border: 1.5px solid var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 22px;
+  margin-top: 40px;
+}
+
+.frameNote {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.pay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.payMark {
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* Photo grids */
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px 22px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 22px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.grid4 figure,
+.gallery figure {
+  margin: 0;
+}
+
+.grid4 img,
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+  background: #fff;
+}
+
+.figcap {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--font-baloo), sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 2px 12px;
+}
+
+/* Before / after slider */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.ba {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  background: #efe9de;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.ba img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.knob {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+  pointer-events: none;
+}
+
+.knob span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sun);
+  border: 2.5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.baRange {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+}
+
+.pill {
+  position: absolute;
+  top: 10px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.baCap {
+  margin: 12px 0 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .cards,
+  .grid3 {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding: 48px 0;
+  }
+
+  .hero {
+    padding-top: 44px;
+  }
+
+  .grid4,
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 14px;
+  }
+
+  .figcap {
+    font-size: 12px;
+    padding: 2px 9px;
+  }
 }
 
 /* Frame color guide */

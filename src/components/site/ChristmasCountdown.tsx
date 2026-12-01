@@ -35,7 +35,8 @@ export function christmasState(now: Date = new Date()): State {
   // Only from November on, so the banner doesn't appear all year.
   if (m < 11) return null;
   if (days > 0) return { kind: "countdown", days };
-  if (days === 0) return { kind: "lastDay" };
+  // Luna asked to drop the "last day" line (2026-12-01); show nothing that day.
+  if (days === 0) return null;
   if (today < christmas) return { kind: "voucher" };
   return null;
 }
@@ -59,8 +60,8 @@ export default function ChristmasCountdown({ lang, className }: { lang: Lang; cl
         <span aria-hidden>🎁</span>
         <span>
           {de
-            ? "Zu knapp bis Weihnachten? Verschenken Sie einen Gutschein – sofort fertig, Porträt wird später gemalt."
-            : "Too close to Christmas? Give a gift voucher – ready instantly, the portrait is painted later."}{" "}
+            ? "Zu knapp bis Weihnachten? Verschenken Sie einen Gutschein. Er ist sofort fertig, das Porträt wird später gemalt."
+            : "Too close to Christmas? Give a gift voucher. It is ready instantly, the portrait is painted later."}{" "}
           <strong>{de ? "Gutschein ansehen →" : "See vouchers →"}</strong>
         </span>
       </Link>

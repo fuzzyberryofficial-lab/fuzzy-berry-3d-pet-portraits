@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Fraunces, Poppins } from "next/font/google";
+import { baloo, poppins } from "../site/fonts";
 import Link from "@/components/site/LocalLink";
 import siteStyles from "../site/site.module.css";
 import styles from "./HomePage.module.css";
 import SiteNav from "../site/SiteNav";
 import SiteFooter from "../site/SiteFooter";
+import TrustStrip from "../site/TrustStrip";
 import Reveal from "../site/Reveal";
 import SiteImage from "../site/SiteImage";
 import InstagramEmbedGrid from "./InstagramEmbedGrid";
@@ -18,8 +19,6 @@ import ChristmasCountdown from "../site/ChristmasCountdown";
 import AskFirst from "../site/AskFirst";
 import { TR } from "./translations";
 
-const baloo = Fraunces({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-baloo" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
 
 export default function HomePage({ instagramPosts }: { instagramPosts: string[] }) {
   const [lang, setLang] = useLang();
@@ -189,7 +188,7 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
           <video
             ref={heroVideoRef}
             src="/video/pet-layers-720.mp4"
-              poster="/video/pet-layers-poster.jpg"
+              poster="/video/pet-layers-poster.jpg?v=2"
             className={styles.heroVideoLarge}
             autoPlay
             loop
@@ -203,6 +202,10 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
           <div className={styles.heroStickerFloat}>{t.heroSticker}</div>
         </div>
       </section>
+
+      <div className={siteStyles.stripe} />
+
+      <TrustStrip lang={lang} />
 
       <div className={siteStyles.stripe} />
 
@@ -344,15 +347,6 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
         </>
       )}
 
-      <div className={styles.stickyCta}>
-        <Link
-          href="/checkout"
-          className={`${siteStyles.btn} ${siteStyles.btnPrimary} ${styles.stickyCtaBtn}`}
-        >
-          {t.startPortrait} →
-        </Link>
-      </div>
-
       <SiteFooter
         social
         links={[
@@ -364,7 +358,6 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
           { href: "/policies#returns", label: t.returns },
         ]}
       />
-      <div className={styles.stickyCtaSpacer} />
     </div>
   );
 }

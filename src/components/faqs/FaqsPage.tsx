@@ -8,6 +8,7 @@ import SiteFooter from "../site/SiteFooter";
 import { useLang } from "../site/useLang";
 import { FAQ_DE, FAQ_EN, TR } from "./translations";
 import ProcessSteps from "../site/ProcessSteps";
+import PhotoGuide from "../site/PhotoGuide";
 
 
 export default function FaqsPage() {
@@ -26,7 +27,7 @@ export default function FaqsPage() {
           <div key={group.title} className={styles.group}>
             <h2 className={styles.groupTitle}>{group.title}</h2>
             {group.items.map((qa) => (
-              <details key={qa.q} className={styles.item}>
+              <details key={qa.q} id={qa.photoGuide ? "photo" : undefined} open={qa.photoGuide} className={styles.item}>
                 <summary>{qa.q}</summary>
                 <p className={styles.answerSummary}>{qa.summary}</p>
                 {qa.process ? (
@@ -38,6 +39,7 @@ export default function FaqsPage() {
                     ))}
                   </ul>
                 )}
+                {qa.photoGuide && <PhotoGuide lang={lang} />}
               </details>
             ))}
           </div>

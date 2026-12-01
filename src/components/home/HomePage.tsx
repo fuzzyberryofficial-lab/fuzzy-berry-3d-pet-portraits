@@ -7,6 +7,7 @@ import siteStyles from "../site/site.module.css";
 import styles from "./HomePage.module.css";
 import SiteNav from "../site/SiteNav";
 import SiteFooter from "../site/SiteFooter";
+import TrustStrip from "../site/TrustStrip";
 import Reveal from "../site/Reveal";
 import SiteImage from "../site/SiteImage";
 import InstagramEmbedGrid from "./InstagramEmbedGrid";
@@ -187,7 +188,7 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
           <video
             ref={heroVideoRef}
             src="/video/pet-layers-720.mp4"
-              poster="/video/pet-layers-poster.jpg"
+              poster="/video/pet-layers-poster.jpg?v=2"
             className={styles.heroVideoLarge}
             autoPlay
             loop
@@ -201,6 +202,10 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
           <div className={styles.heroStickerFloat}>{t.heroSticker}</div>
         </div>
       </section>
+
+      <div className={siteStyles.stripe} />
+
+      <TrustStrip lang={lang} />
 
       <div className={siteStyles.stripe} />
 
@@ -342,15 +347,6 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
         </>
       )}
 
-      <div className={styles.stickyCta}>
-        <Link
-          href="/checkout"
-          className={`${siteStyles.btn} ${siteStyles.btnPrimary} ${styles.stickyCtaBtn}`}
-        >
-          {t.startPortrait} →
-        </Link>
-      </div>
-
       <SiteFooter
         social
         links={[
@@ -362,7 +358,6 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
           { href: "/policies#returns", label: t.returns },
         ]}
       />
-      <div className={styles.stickyCtaSpacer} />
     </div>
   );
 }

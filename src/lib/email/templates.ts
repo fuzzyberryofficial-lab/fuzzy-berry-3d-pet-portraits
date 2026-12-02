@@ -123,7 +123,7 @@ export function customerOrderEmail(d: OrderEmailData): RenderedEmail {
         order: "Ihre Bestellung",
         next: "So geht es weiter",
         step1: ["Foto abstimmen", "Wir melden uns persönlich bei Ihnen, bevor unser Künstler beginnt."],
-        step2: ["Handmalerei", "Schicht für Schicht von Hand gemalt, etwa 2–3 Wochen."],
+        step2: ["Handmalerei", "Schicht für Schicht von Hand gemalt, etwa 2 bis 3 Wochen."],
         step3: ["Versand", "Sorgfältig verpackt an Ihre Lieferadresse."],
         deliverTo: "Lieferadresse",
         notes: "Ihre Hinweise an den Künstler",
@@ -142,7 +142,7 @@ export function customerOrderEmail(d: OrderEmailData): RenderedEmail {
         order: "Your order",
         next: "What happens next",
         step1: ["Photo check", "We'll reach out personally before our artist begins."],
-        step2: ["Hand-painting", "Painted by hand, layer by layer, about 2–3 weeks."],
+        step2: ["Hand-painting", "Painted by hand, layer by layer, about 2 to 3 weeks."],
         step3: ["Shipping", "Carefully packed and sent to your delivery address."],
         deliverTo: "Delivery address",
         notes: "Your notes for the artist",
@@ -170,7 +170,7 @@ export function customerOrderEmail(d: OrderEmailData): RenderedEmail {
     paragraph(esc(t.questions)),
   ].join("\n");
 
-  const footer = `${esc(t.receipt)}<br>${esc(t.ref)}: ${esc(d.orderId.slice(0, 8).toUpperCase())}<br><a href="${SITE_URL}" style="color:#6f675e;">www.fuzzyberry.de</a> · <a href="mailto:${SHOP_EMAIL}" style="color:#6f675e;">${SHOP_EMAIL}</a>`;
+  const footer = `${esc(t.receipt)}<br>${esc(t.ref)}: ${esc(d.orderId.slice(0, 8).toUpperCase())}<br><a href="${SITE_URL}" style="color:#6f675e;">www.fuzzyberry.de</a> | <a href="mailto:${SHOP_EMAIL}" style="color:#6f675e;">${SHOP_EMAIL}</a>`;
 
   const text = [
     plain(t.hello),
@@ -191,7 +191,7 @@ export function customerOrderEmail(d: OrderEmailData): RenderedEmail {
     t.questions,
     "",
     `${t.receipt} (${t.ref}: ${d.orderId.slice(0, 8).toUpperCase()})`,
-    `www.fuzzyberry.de · ${SHOP_EMAIL}`,
+    `www.fuzzyberry.de | ${SHOP_EMAIL}`,
   ].join("\n");
 
   return {
@@ -325,7 +325,7 @@ export function voucherEmail(d: VoucherEmailData): RenderedEmail {
     : "";
 
   const SANS = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
-  const personal = [t.forLine, t.fromLine].filter(Boolean).join(" · ");
+  const personal = [t.forLine, t.fromLine].filter(Boolean).join(", ");
   const message = d.message.trim();
 
   // What the recipient will see on the card, so the buyer can picture the surprise.
@@ -358,7 +358,7 @@ export function voucherEmail(d: VoucherEmailData): RenderedEmail {
     paragraph(esc(t.questions), true),
   ].join("\n");
 
-  const footer = `<a href="${SITE_URL}" style="color:#6f675e;">www.fuzzyberry.de</a> · <a href="mailto:${SHOP_EMAIL}" style="color:#6f675e;">${SHOP_EMAIL}</a>`;
+  const footer = `<a href="${SITE_URL}" style="color:#6f675e;">www.fuzzyberry.de</a> | <a href="mailto:${SHOP_EMAIL}" style="color:#6f675e;">${SHOP_EMAIL}</a>`;
 
   const text = [
     plain(t.hello),
@@ -376,11 +376,11 @@ export function voucherEmail(d: VoucherEmailData): RenderedEmail {
     "",
     t.keepTitle.toUpperCase(),
     `${t.codeLabel}: ${d.code}`,
-    `${amount} · ${t.valid}`,
+    `${amount}, ${t.valid}`,
     "",
     `${t.redeem}: ${t.redeemBody}`,
     "",
-    `www.fuzzyberry.de · ${SHOP_EMAIL}`,
+    `www.fuzzyberry.de | ${SHOP_EMAIL}`,
   ].join("\n");
 
   return {
@@ -399,7 +399,7 @@ export function giftRecipientEmail(d: GiftRecipientEmailData): RenderedEmail {
 
   const t = de
     ? {
-        subject: sender ? `Ein Geschenk für Sie – von ${sender}` : "Ein Geschenk für Sie",
+        subject: sender ? `Ein Geschenk für Sie von ${sender}` : "Ein Geschenk für Sie",
         preheader: "Öffnen Sie die Box und sehen Sie, was darin steckt.",
         hello: name ? `Hallo ${esc(firstName(name))},` : "Hallo,",
         headline: sender ? `${esc(sender)} hat Ihnen etwas geschenkt` : "Jemand hat Ihnen etwas geschenkt",
@@ -434,7 +434,7 @@ export function giftRecipientEmail(d: GiftRecipientEmailData): RenderedEmail {
   ].join("\n");
 
   const privacyLabel = de ? "Datenschutz" : "Privacy policy";
-  const footer = `${t.why}<br><a href="${SITE_URL}" style="color:#6f675e;">www.fuzzyberry.de</a> · <a href="${SITE_URL}/policies#privacy" style="color:#6f675e;">${privacyLabel}</a> · <a href="mailto:${SHOP_EMAIL}" style="color:#6f675e;">${SHOP_EMAIL}</a>`;
+  const footer = `${t.why}<br><a href="${SITE_URL}" style="color:#6f675e;">www.fuzzyberry.de</a> | <a href="${SITE_URL}/policies#privacy" style="color:#6f675e;">${privacyLabel}</a> | <a href="mailto:${SHOP_EMAIL}" style="color:#6f675e;">${SHOP_EMAIL}</a>`;
 
   const text = [
     plain(t.hello),
@@ -448,7 +448,7 @@ export function giftRecipientEmail(d: GiftRecipientEmailData): RenderedEmail {
     "",
     plain(t.why),
     `${privacyLabel}: ${SITE_URL}/policies#privacy`,
-    `www.fuzzyberry.de · ${SHOP_EMAIL}`,
+    `www.fuzzyberry.de | ${SHOP_EMAIL}`,
   ].join("\n");
 
   return {

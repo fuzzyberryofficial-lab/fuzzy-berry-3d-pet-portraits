@@ -21,7 +21,7 @@ const SAMPLE_DE: OrderEmailData = {
   customerName: "Anna Muster",
   customerEmail: "anna@beispiel.de",
   items: [
-    { name: "Einzeltier-Porträt — Kopfporträt (20×20 cm)", cents: 17900 },
+    { name: "Einzeltier-Porträt, Kopfporträt (20×20 cm)", cents: 17900 },
     { name: "Rahmen (Hellgold)", cents: 2000 },
     { name: "Kostenloser Versand", cents: 0 },
   ],
@@ -36,7 +36,7 @@ const SAMPLE_DE: OrderEmailData = {
     postal: "80802",
     country: "Deutschland",
   },
-  artistNotes: "Coco hat ein kleines weißes Fleckchen am linken Ohr – bitte unbedingt mitmalen!",
+  artistNotes: "Coco hat ein kleines weißes Fleckchen am linken Ohr, bitte unbedingt mitmalen!",
   photoCount: 2,
 };
 
@@ -45,7 +45,7 @@ const SAMPLE_EN: OrderEmailData = {
   lang: "en",
   customerName: "Anna Muster",
   items: [
-    { name: "Single Pet Portrait — Head Portrait (20×20 cm)", cents: 17900 },
+    { name: "Single Pet Portrait, Head Portrait (20×20 cm)", cents: 17900 },
     { name: "Frame (Light Gold)", cents: 2000 },
     { name: "Free shipping", cents: 0 },
   ],

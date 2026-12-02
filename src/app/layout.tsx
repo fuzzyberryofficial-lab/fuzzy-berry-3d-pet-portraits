@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "FuzzyBerry – Hand-Painted 3D Pet Portraits on Acrylic",
-    template: "%s – FuzzyBerry",
+    template: "%s | FuzzyBerry",
   },
   description: DESCRIPTION,
   applicationName: "FuzzyBerry",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "FuzzyBerry",
     locale: "en_GB",
     alternateLocale: ["de_DE"],
-    title: "FuzzyBerry – Hand-Painted 3D Pet Portraits",
+    title: "FuzzyBerry | Hand-Painted 3D Pet Portraits",
     description: DESCRIPTION,
     // Preview picture when the site is shared (WhatsApp, Facebook, IG DMs).
     images: [{ url: "/images/home-hero.jpg", alt: "Hand-painted 3D pet portrait on layered acrylic by FuzzyBerry" }],

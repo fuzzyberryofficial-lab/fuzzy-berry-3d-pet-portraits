@@ -97,7 +97,7 @@ export async function POST(request: Request) {
       price_data: {
         currency: CURRENCY,
         product_data: {
-          name: `${body.displayNames.collectionTitle} — ${body.displayNames.typeLabel} (${size.label})`,
+          name: `${body.displayNames.collectionTitle}, ${body.displayNames.typeLabel} (${size.label})`,
         },
         unit_amount: size.price * 100,
       },
@@ -111,7 +111,7 @@ export async function POST(request: Request) {
         currency: CURRENCY,
         product_data: {
           name: promoValid
-            ? `Frame (${body.displayNames.frameColorLabel}) — free with code ${normalizedPromo}`
+            ? `Frame (${body.displayNames.frameColorLabel}), free with code ${normalizedPromo}`
             : `Frame (${body.displayNames.frameColorLabel})`,
         },
         unit_amount: promoValid ? 0 : FRAME_PRICE * 100,

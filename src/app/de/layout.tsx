@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     siteName: "FuzzyBerry",
     locale: "de_DE",
     alternateLocale: ["en_GB"],
-    title: "FuzzyBerry – Handgemalte 3D-Haustierporträts",
+    title: "FuzzyBerry | Handgemalte 3D-Haustierporträts",
     description:
       "Handgemalte 3D-Haustierporträts auf mehreren Acrylschichten, nach Ihrem Foto gemalt. Ab €179, kostenloser Versand.",
     images: [{ url: "/images/home-hero.jpg", alt: "Handgemaltes 3D-Haustierporträt auf Acryl von FuzzyBerry" }],

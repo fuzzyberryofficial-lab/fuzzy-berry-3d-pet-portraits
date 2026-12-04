@@ -19,7 +19,7 @@ const TEXT = {
   },
   de: {
     lead: "Noch unsicher?",
-    body: "Schicken Sie uns vorab ein Foto – wir sagen Ihnen ehrlich, ob es sich gut als Porträt eignet.",
+    body: "Schicken Sie uns vorab ein Foto. Wir sagen Ihnen ehrlich, ob es sich gut als Porträt eignet.",
     wa: "Per WhatsApp fragen",
     mail: "oder per E-Mail",
     waMsg: "Hallo Luna! Ich habe eine Frage zu einem Porträt für mein Haustier:",

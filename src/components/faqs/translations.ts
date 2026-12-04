@@ -96,21 +96,21 @@ export const FAQ_EN: FaqGroup[] = [
         bullets: [
           "Natural light & sharp focus: Crisp details in their eyes and fur.",
           "Eye-level angle: Captures their true expression and 3D depth.",
-          "Unsure? Send 2–3 favorites — we'll help you pick!",
+          "Unsure? Send 2 to 3 favorites and we'll help you pick!",
         ],
       },
       {
         q: "What makes Fuzzy Berry's acrylic portraits unique?",
         summary: "100% hand-painted in multi-layered acrylic for real 3D depth.",
         bullets: [
-          "True hand-painted fine art: No prints — every single layer is painted by hand onto clear acrylic",
+          "True hand-painted fine art: No prints. Every single layer is painted by hand onto clear acrylic",
           "Luminous 3D effect: Light passes through the layers to bring your pet's eyes and fur to life",
           "Modern keepsake: A sleek, timeless art piece designed to elevate any room",
         ],
       },
       {
         q: "Can you create a portrait of a pet who has passed away?",
-        summary: "Yes, absolutely — made with extra care to honor their memory.",
+        summary: "Yes, absolutely. Made with extra care to honor their memory.",
         bullets: [
           "Simply let us know when ordering or sending your photos",
           "We take special heart in capturing their spirit and creating a meaningful tribute for you",
@@ -156,7 +156,7 @@ export const FAQ_EN: FaqGroup[] = [
         summary: "While we don't offer standard rush shipping, we'll always try our best to help!",
         bullets: [
           "Hand-painted precision: Every layer requires specific drying and curing time",
-          "Need it by a specific date? Drop us a message before ordering — if our studio schedule allows, we'll do our absolute best to accommodate you",
+          "Need it by a specific date? Drop us a message before ordering. If our studio schedule allows, we'll do our absolute best to accommodate you",
         ],
       },
     ],
@@ -166,10 +166,10 @@ export const FAQ_EN: FaqGroup[] = [
     items: [
       {
         q: "Is a Fuzzy Berry portrait a good gift? Can you ship it directly to someone else?",
-        summary: "Yes — it's one of our most popular gifts, and we can ship directly to them!",
+        summary: "Yes! It's one of our most popular gifts, and we can ship directly to them!",
         bullets: [
           "Direct shipping: Simply enter the recipient's address at checkout",
-          "Special requests? Let us know in the order notes or send us a message — we'll gladly see what we can do for you!",
+          "Special requests? Let us know in the order notes or send us a message and we'll gladly see what we can do for you!",
         ],
       },
       {
@@ -206,7 +206,7 @@ export const FAQ_DE: FaqGroup[] = [
           },
           {
             title: "Schicht für Schicht handgemalt",
-            caption: "Nach Ihrer Freigabe geht es los! Jedes Porträt braucht etwa 3 Wochen, denn jede Acrylschicht muss in Ruhe trocknen und aushärten – das sorgt für feine 3D-Details.",
+            caption: "Nach Ihrer Freigabe geht es los! Jedes Porträt braucht etwa 3 Wochen, denn jede Acrylschicht muss in Ruhe trocknen und aushärten. Das sorgt für feine 3D-Details.",
             icon: "paint",
           },
           {
@@ -228,21 +228,21 @@ export const FAQ_DE: FaqGroup[] = [
         bullets: [
           "Natürliches Licht und scharfer Fokus: Augen und Fell sind klar erkennbar.",
           "Auf Augenhöhe fotografiert: So werden der echte Ausdruck und die 3D-Tiefe am besten eingefangen.",
-          "Unsicher? Schicken Sie uns 2–3 Favoriten – wir helfen Ihnen bei der Auswahl!",
+          "Unsicher? Schicken Sie uns 2 bis 3 Favoriten, dann helfen wir Ihnen bei der Auswahl!",
         ],
       },
       {
         q: "Was macht die Acrylporträts von Fuzzy Berry einzigartig?",
-        summary: "100 % handgemalt in mehreren Acrylschichten – für echte 3D-Tiefe.",
+        summary: "100 % handgemalt in mehreren Acrylschichten, für echte 3D-Tiefe.",
         bullets: [
-          "Echte Handarbeit: Kein Druck – jede einzelne Schicht wird von Hand auf klares Acryl gemalt",
+          "Echte Handarbeit: Kein Druck. Jede einzelne Schicht wird von Hand auf klares Acryl gemalt",
           "Leuchtender 3D-Effekt: Licht durchdringt die Schichten und lässt Augen und Fell lebendig wirken",
           "Modernes Erinnerungsstück: Ein elegantes, zeitloses Kunstwerk, das jeden Raum aufwertet",
         ],
       },
       {
         q: "Können Sie ein Porträt eines verstorbenen Haustiers anfertigen?",
-        summary: "Ja, sehr gerne – mit besonderer Sorgfalt, um die Erinnerung an Ihr Tier zu ehren.",
+        summary: "Ja, sehr gerne. Mit besonderer Sorgfalt, um die Erinnerung an Ihr Tier zu ehren.",
         bullets: [
           "Geben Sie uns einfach bei der Bestellung oder beim Senden Ihrer Fotos Bescheid",
           "Es liegt uns besonders am Herzen, das Wesen Ihres Tieres einzufangen und ein bedeutungsvolles Andenken für Sie zu schaffen",
@@ -288,7 +288,7 @@ export const FAQ_DE: FaqGroup[] = [
         summary: "Eine Expressanfertigung bieten wir nicht standardmäßig an, aber wir versuchen immer zu helfen!",
         bullets: [
           "Präzise Handarbeit braucht Zeit: Jede Schicht muss einzeln trocknen und aushärten",
-          "Brauchen Sie es bis zu einem bestimmten Termin? Schreiben Sie uns vor der Bestellung – wenn es unser Zeitplan erlaubt, tun wir unser Möglichstes",
+          "Brauchen Sie es bis zu einem bestimmten Termin? Schreiben Sie uns vor der Bestellung. Wenn es unser Zeitplan erlaubt, tun wir unser Möglichstes",
         ],
       },
     ],
@@ -298,15 +298,15 @@ export const FAQ_DE: FaqGroup[] = [
     items: [
       {
         q: "Eignet sich ein Fuzzy-Berry-Porträt als Geschenk? Können Sie direkt an die beschenkte Person liefern?",
-        summary: "Ja – es ist eines unserer beliebtesten Geschenke, und wir liefern gerne direkt an die beschenkte Person!",
+        summary: "Ja! Es ist eines unserer beliebtesten Geschenke, und wir liefern gerne direkt an die beschenkte Person!",
         bullets: [
           "Direktversand: Geben Sie im Checkout einfach die Adresse der beschenkten Person an",
-          "Besondere Wünsche? Schreiben Sie sie in die Bestellhinweise oder senden Sie uns eine Nachricht – wir schauen gern, was möglich ist!",
+          "Besondere Wünsche? Schreiben Sie sie in die Bestellhinweise oder senden Sie uns eine Nachricht. Wir schauen gern, was möglich ist!",
         ],
       },
       {
         q: "Wie reinige und pflege ich mein Acrylporträt?",
-        summary: "Die Pflege ist ganz einfach – mit ein paar sanften Handgriffen strahlt es lange:",
+        summary: "Die Pflege ist ganz einfach. Mit ein paar sanften Handgriffen strahlt es lange:",
         bullets: [
           "Sanft abstauben: Vorsichtig mit einem trockenen, fusselfreien Mikrofasertuch abwischen",
           "Keine Chemie: Verwenden Sie keine scharfen Reiniger, keinen Alkohol und keinen Glasreiniger auf dem klaren Acryl",

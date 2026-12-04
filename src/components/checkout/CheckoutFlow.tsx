@@ -489,7 +489,7 @@ export default function CheckoutFlow() {
                           style={{ background: active ? "var(--mint)" : "var(--surface)" }}
                         >
                           <input type="radio" name="size" checked={active} onChange={() => setSizeIndex(i)} />
-                          {sz.label} — €{sz.price}
+                          {sz.label}, €{sz.price}
                         </label>
                       );
                     })}
@@ -583,7 +583,7 @@ export default function CheckoutFlow() {
               <div className={styles.summaryCard}>
                 <div className={styles.summaryLine}>
                   <span>
-                    {selectedType.label} · {size.label}
+                    {selectedType.label}, {size.label}
                   </span>
                   <span>€{portraitPrice}</span>
                 </div>
@@ -697,7 +697,7 @@ export default function CheckoutFlow() {
                 disabled={!canPay || isRedirecting}
                 onClick={handlePayWithStripe}
               >
-                {isRedirecting ? t.redirectingToPay : `${t.payWithStripe} — €${formatEur(total)}`}
+                {isRedirecting ? t.redirectingToPay : `${t.payWithStripe}, €${formatEur(total)}`}
               </button>
             </div>
           </>
@@ -735,14 +735,14 @@ export default function CheckoutFlow() {
                   disabled={!canPay || isRedirecting || isVerifying}
                   onClick={handlePayWithStripe}
                 >
-                  {isRedirecting ? t.redirectingToPay : `${t.payWithStripe} — €${formatEur(total)}`}
+                  {isRedirecting ? t.redirectingToPay : `${t.payWithStripe}, €${formatEur(total)}`}
                 </button>
               </div>
             </div>
             <div className={styles.summarySidebar}>
               <div className={styles.summaryKicker}>{t.orderSummary}</div>
               <div className={styles.summaryItemTitle}>
-                {selectedCollectionTitle} · {selectedType?.label} · {size?.label}
+                {selectedCollectionTitle}, {selectedType?.label}, {size?.label}
               </div>
               <div className={styles.summaryDivider} />
               <div className={styles.summaryLine}>

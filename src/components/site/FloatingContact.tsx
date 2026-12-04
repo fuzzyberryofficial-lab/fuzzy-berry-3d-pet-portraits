@@ -30,7 +30,7 @@ export default function FloatingContact({ showOrder = true }: { showOrder?: bool
       <div className={`${styles.bar} ${shown ? styles.shown : ""}`}>
         {showOrder && (
           <Link href="/checkout" className={styles.order}>
-            {en ? "Start your portrait · from €179" : "Porträt bestellen · ab 179 €"}
+            {en ? "Start your portrait, from €179" : "Porträt bestellen, ab 179 €"}
           </Link>
         )}
         <a href={WHATSAPP} target="_blank" rel="noopener" className={styles.wa} aria-label={waLabel} title={waLabel}>

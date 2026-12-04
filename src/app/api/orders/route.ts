@@ -132,7 +132,9 @@ export async function POST(request: Request) {
             ? body.lang === "de"
               ? "Kostenloser Versand"
               : "Free shipping"
-            : `Shipping (${getShippingZoneLabel(shippingZone)})`,
+            : body.lang === "de"
+              ? `Versand (${shippingZone === "europe" ? "Europa außerhalb der EU" : "International"})`
+              : `Shipping (${getShippingZoneLabel(shippingZone)})`,
       },
       unit_amount: shippingRate * 100,
     },
@@ -150,7 +152,13 @@ export async function POST(request: Request) {
     ...(promo ? { discounts: [{ promotion_code: promo.id }] } : { allow_promotion_codes: false }),
     line_items: lineItems,
     customer_email: email,
-    shipping_address_collection: { allowed_countries: SHIPPING_COUNTRIES },
+    // Only the country the shipping price was worked out for, so the address
+    // entered in Stripe can't move the parcel to a pricier zone.
+    shipping_address_collection: {
+      allowed_countries: (SHIPPING_COUNTRIES as string[]).includes(shippingCountry)
+        ? [shippingCountry as AllowedCountry]
+        : SHIPPING_COUNTRIES,
+    },
     success_url: `${origin}/checkout?stripe=success&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/checkout?stripe=cancel`,
     metadata: {

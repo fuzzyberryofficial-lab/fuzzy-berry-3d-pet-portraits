@@ -89,7 +89,7 @@ export const TR: Record<Lang, GiftTranslation> = {
     towardsNote: "Gift voucher",
     customLabel: "Or your own amount",
     customPlaceholder: "e.g. 150",
-    customHint: "Whole euros, €25 – €500.",
+    customHint: "Whole euros, €25 to €500.",
     recipientLabel: "Who is it for? (optional)",
     recipientPlaceholder: "Name of the person you're giving it to",
     recipientEmailLabel: "Recipient's email (optional)",
@@ -171,7 +171,7 @@ export const TR: Record<Lang, GiftTranslation> = {
     towardsNote: "Geschenkgutschein",
     customLabel: "Oder ein eigener Betrag",
     customPlaceholder: "z. B. 150",
-    customHint: "Ganze Euro, 25 – 500 €.",
+    customHint: "Ganze Euro, 25 bis 500 €.",
     recipientLabel: "Für wen? (optional)",
     recipientPlaceholder: "Name der beschenkten Person",
     recipientEmailLabel: "E-Mail der beschenkten Person (optional)",
@@ -211,7 +211,7 @@ export const TR: Record<Lang, GiftTranslation> = {
     savePicture: "Als Bild speichern",
     redeemNow: "Jetzt einlösen",
     keepSafe:
-      "Einlösbar im Checkout im Feld „Rabattcode“ – in einer Bestellung. Speichern Sie diese Seite als Lesezeichen oder sichern Sie das Bild, damit Sie den Code jederzeit wiederfinden.",
+      "Einlösbar im Checkout im Feld „Rabattcode“, in einer Bestellung. Speichern Sie diese Seite als Lesezeichen oder sichern Sie das Bild, damit Sie den Code jederzeit wiederfinden.",
     pendingBody:
       "Ihre Zahlung ist eingegangen und wir erstellen gerade Ihren Code. Er erscheint gleich hier. Falls nicht, schreiben Sie uns bitte über die Kontaktseite.",
     shareTitle: "Verschenken",
@@ -226,7 +226,7 @@ export const TR: Record<Lang, GiftTranslation> = {
     recipientTitle: "Ein Geschenk für Sie!",
     recipientBody: "Öffnen Sie die Box und sehen Sie, was darin steckt.",
     recipientNote:
-      "Lösen Sie den Code im Checkout im Feld „Rabattcode“ ein – in einer Bestellung. Speichern Sie diese Seite oder notieren Sie sich den Code.",
+      "Lösen Sie den Code im Checkout im Feld „Rabattcode“ ein, in einer Bestellung. Speichern Sie diese Seite oder notieren Sie sich den Code.",
     orderNow: "Porträt bestellen",
     linkInvalid: "Dieser Geschenk-Link ist ungültig. Bitte prüfen Sie, ob Sie den ganzen Link kopiert haben.",
     loading: "Ihr Geschenk wird geladen …",

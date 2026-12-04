@@ -26,7 +26,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "FuzzyBerry – Hand-Painted 3D Pet Portraits on Acrylic",
+    default: "FuzzyBerry | Hand-Painted 3D Pet Portraits on Acrylic",
     template: "%s | FuzzyBerry",
   },
   description: DESCRIPTION,

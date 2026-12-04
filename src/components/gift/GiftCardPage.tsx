@@ -430,7 +430,7 @@ export default function GiftCardPage() {
               disabled={!amount || busy}
               onClick={pay}
             >
-              {busy ? t.paying : amount ? `${t.pay} · ${money(amount)} →` : `${t.pay} →`}
+              {busy ? t.paying : amount ? `${t.pay}, ${money(amount)} →` : `${t.pay} →`}
             </button>
 
             <ul className={styles.bullets}>

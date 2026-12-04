@@ -131,7 +131,7 @@ export default function GiftReveal({
     ctx.font = `800 160px ${display}`;
     ctx.fillText(money, W / 2, 350);
 
-    const toFrom = [forLine, fromLine].filter(Boolean).join("   ·   ");
+    const toFrom = [forLine, fromLine].filter(Boolean).join("   |   ");
     if (toFrom) {
       ctx.font = `600 36px ${body}`;
       ctx.fillText(toFrom, W / 2, 415);

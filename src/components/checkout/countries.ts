@@ -283,7 +283,7 @@ const SHIPPING_RATES: Record<ShippingZone, number> = {
   row: 39,
 };
 
-// Promotional override: free shipping worldwide, limited time only.
+// Promotional override: free shipping (Luna, 2026-12-04: advertised as free within the EU; non-EU rate still to be decided).
 // Flip to false to restore the normal zone-based rates above.
 const FREE_SHIPPING_PROMO = true;
 

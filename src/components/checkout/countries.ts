@@ -287,8 +287,8 @@ const EUROPE_NON_EU = new Set([
 const SHIPPING_RATES: Record<ShippingZone, number> = {
   domestic: 0,
   eu: 0,
-  europe: 12,
-  world: 25,
+  europe: 15,
+  world: 30,
 };
 
 export function getShippingZone(code: string): ShippingZone {

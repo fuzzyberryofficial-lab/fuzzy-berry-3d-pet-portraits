@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     alternateLocale: ["en_GB"],
     title: "FuzzyBerry | Handgemalte 3D-Haustierporträts",
     description:
-      "Handgemalte 3D-Haustierporträts auf mehreren Acrylschichten, nach Ihrem Foto gemalt. Ab €179, kostenloser Versand.",
+      "Handgemalte 3D-Haustierporträts auf mehreren Acrylschichten, nach Ihrem Foto gemalt. Ab €179, kostenloser Versand innerhalb der EU.",
     images: [{ url: "/images/home-hero.jpg", alt: "Handgemaltes 3D-Haustierporträt auf Acryl von FuzzyBerry" }],
   },
 };

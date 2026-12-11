@@ -9,7 +9,7 @@ import { baloo, poppins } from "../site/fonts";
 import styles from "./CheckoutFlow.module.css";
 import ImageUploadSlot from "./ImageUploadSlot";
 import { COLLECTIONS_BASE, FRAME_SWATCHES, PROMO_CODES, type CollectionKey, type FrameColorKey } from "./catalog";
-import { getShippingRate } from "./countries";
+import { COUNTRIES, getShippingRate } from "./countries";
 import { COLLECTION_KEYS, TR, type Lang, type Step } from "./translations";
 import { trackPixelEvent } from "@/lib/metaPixel";
 import { trackStep } from "@/lib/funnel";
@@ -252,6 +252,17 @@ export default function CheckoutFlow() {
   const size = typeBase ? typeBase.sizes[sizeIndex] : null;
   const portraitPrice = size ? size.price : 0;
   const shippingCost = getShippingRate(ship.country);
+  const countryOptions = useMemo(() => {
+    let names: Intl.DisplayNames | null = null;
+    try {
+      names = new Intl.DisplayNames([lang], { type: "region" });
+    } catch {}
+    const list = COUNTRIES.map((c) => ({ code: c.code, label: names?.of(c.code) ?? c.label }));
+    const top = ["AT", "DE", "CH"];
+    const first = top.map((code) => list.find((c) => c.code === code)).filter((c): c is { code: string; label: string } => !!c);
+    const rest = list.filter((c) => !top.includes(c.code)).sort((a, b) => a.label.localeCompare(b.label, lang));
+    return [...first, ...rest];
+  }, [lang]);
 
   const normalizedPromo = promoCode.trim().toUpperCase();
   const promoConfig = normalizedPromo ? PROMO_CODES[normalizedPromo] : undefined;
@@ -267,7 +278,7 @@ export default function CheckoutFlow() {
 
   const currentIdx = STEP_ORDER.indexOf(step);
   const canContinueStyle = !!(collectionBase && typeBase && size);
-  const shipValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ship.email);
+  const shipValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ship.email) && !!ship.country;
   const hasPhoto = photos.some((p) => p !== null);
   const canPay = !!(collectionBase && typeBase && size && shipValid);
 
@@ -681,6 +692,36 @@ export default function CheckoutFlow() {
                 value={ship.email}
                 onChange={(e) => updateShip("email", e.target.value.trim())}
               />
+            </div>
+            {/* Shipping is free in the EU and priced by region elsewhere, so the
+                country is picked here (pre-filled from the time zone). */}
+            <div className={styles.field} style={{ marginBottom: 24 }}>
+              <label className={styles.fbFieldLabel}>{lang === "de" ? "Lieferland" : "Ship to"}</label>
+              <select
+                className={styles.fbInput}
+                name="country"
+                autoComplete="country"
+                value={ship.country}
+                onChange={(e) => updateShip("country", e.target.value)}
+              >
+                <option value="">{lang === "de" ? "Bitte wählen" : "Please choose"}</option>
+                {countryOptions.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+              {ship.country && (
+                <p style={{ margin: "6px 0 0", fontSize: 13, opacity: 0.8 }}>
+                  {shippingCost === 0
+                    ? lang === "de"
+                      ? "Versand kostenlos"
+                      : "Free shipping"
+                    : lang === "de"
+                      ? `Versand ${shippingCost} €`
+                      : `Shipping €${shippingCost}`}
+                </p>
+              )}
             </div>
             <ul className={styles.payAssurances}>
               {t.payAssurances.map((a) => (

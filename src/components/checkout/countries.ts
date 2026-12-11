@@ -274,34 +274,39 @@ export const EU_COUNTRY_CODES = new Set([
   "SE",
 ]);
 
-export type ShippingZone = "domestic" | "eu" | "row";
+export type ShippingZone = "domestic" | "eu" | "europe" | "world";
 
-// Placeholder rates in EUR for a ~3-4kg parcel — adjust to your real carrier pricing.
+// European countries outside the EU (Austrian Post "Rest Europa" zone).
+const EUROPE_NON_EU = new Set([
+  "AD", "AL", "BA", "BY", "CH", "FO", "GB", "GG", "GI", "IM", "IS", "JE", "LI", "MC", "MD", "ME", "MK", "NO", "RS", "SM", "TR", "UA", "VA", "XK",
+]);
+
+// Luna, 2026-12-04: free shipping inside the EU; outside the EU the cheapest
+// Austrian Post option (Brief International XL Economy, up to 2 kg: 10.20 Rest
+// Europa, 22.50 Welt) rounded up a little for packaging.
 const SHIPPING_RATES: Record<ShippingZone, number> = {
-  domestic: 8,
-  eu: 18,
-  row: 39,
+  domestic: 0,
+  eu: 0,
+  europe: 15,
+  world: 30,
 };
-
-// Promotional override: free shipping worldwide, limited time only.
-// Flip to false to restore the normal zone-based rates above.
-const FREE_SHIPPING_PROMO = true;
 
 export function getShippingZone(code: string): ShippingZone {
   if (code === DOMESTIC_COUNTRY_CODE) return "domestic";
   if (EU_COUNTRY_CODES.has(code)) return "eu";
-  return "row";
+  if (EUROPE_NON_EU.has(code)) return "europe";
+  return "world";
 }
 
 export function getShippingRate(code: string): number {
-  if (FREE_SHIPPING_PROMO) return 0;
   return SHIPPING_RATES[getShippingZone(code)];
 }
 
 const ZONE_LABELS: Record<ShippingZone, string> = {
   domestic: "Austria",
   eu: "EU",
-  row: "International",
+  europe: "Europe outside the EU",
+  world: "International",
 };
 
 export function getShippingZoneLabel(zone: ShippingZone): string {

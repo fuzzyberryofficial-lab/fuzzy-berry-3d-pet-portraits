@@ -21,7 +21,7 @@ const geistMono = localFont({
 });
 
 const DESCRIPTION =
-  "Hand-painted 3D pet portraits on layered clear acrylic, painted from your photo. From €179, free shipping worldwide.";
+  "Hand-painted 3D pet portraits on layered clear acrylic, painted from your photo. From €179, free shipping within the EU.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

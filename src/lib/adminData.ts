@@ -303,8 +303,8 @@ export interface AnnouncementSettings {
 
 export const DEFAULT_ANNOUNCEMENT: AnnouncementSettings = {
   enabled: true,
-  textEn: "✨ Enjoy Free Worldwide Shipping on All Orders! Limited Time Only. ✨",
-  textDe: "✨ Kostenloser weltweiter Versand auf alle Bestellungen! Nur für kurze Zeit. ✨",
+  textEn: "✨ Free shipping within the EU ✨",
+  textDe: "✨ Kostenloser Versand innerhalb der EU ✨",
   bgColor: "#332f2a",
   textColor: "#ffe9a3",
 };

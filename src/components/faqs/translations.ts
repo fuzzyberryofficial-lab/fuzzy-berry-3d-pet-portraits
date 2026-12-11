@@ -132,10 +132,10 @@ export const FAQ_EN: FaqGroup[] = [
       },
       {
         q: "Do you ship internationally, and how much does it cost?",
-        summary: "Yes, we ship worldwide.",
+        summary: "Yes. Shipping is free within the EU.",
         bullets: [
-          "Shipping is free, wherever you are",
-          "Packed securely for safe delivery anywhere",
+          "Free shipping to every EU country",
+          "Rest of Europe (for example Switzerland or the UK): €15 shipping", "Rest of the world: €30 shipping",
         ],
       },
     ],
@@ -264,10 +264,10 @@ export const FAQ_DE: FaqGroup[] = [
       },
       {
         q: "Versenden Sie auch ins Ausland, und was kostet das?",
-        summary: "Ja, wir versenden weltweit.",
+        summary: "Ja. Innerhalb der EU ist der Versand kostenlos.",
         bullets: [
-          "Der Versand ist kostenlos, egal wohin",
-          "Sicher verpackt, damit es überall heil ankommt",
+          "Kostenloser Versand in alle EU-Länder",
+          "Übriges Europa (zum Beispiel Schweiz oder Großbritannien): 15 € Versand", "Restliche Welt: 30 € Versand",
         ],
       },
     ],

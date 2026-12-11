@@ -135,7 +135,7 @@ export const FAQ_EN: FaqGroup[] = [
         summary: "Yes. Shipping is free within the EU.",
         bullets: [
           "Free shipping to every EU country",
-          "Rest of Europe (for example Switzerland or the UK): €12 shipping", "Rest of the world: €25 shipping",
+          "Rest of Europe (for example Switzerland or the UK): €12 shipping", "Rest of the world: €30 shipping",
         ],
       },
     ],
@@ -267,7 +267,7 @@ export const FAQ_DE: FaqGroup[] = [
         summary: "Ja. Innerhalb der EU ist der Versand kostenlos.",
         bullets: [
           "Kostenloser Versand in alle EU-Länder",
-          "Übriges Europa (zum Beispiel Schweiz oder Großbritannien): 12 € Versand", "Restliche Welt: 25 € Versand",
+          "Übriges Europa (zum Beispiel Schweiz oder Großbritannien): 12 € Versand", "Restliche Welt: 30 € Versand",
         ],
       },
     ],

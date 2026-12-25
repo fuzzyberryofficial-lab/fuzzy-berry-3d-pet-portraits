@@ -72,7 +72,7 @@ export const MAX_AMOUNT = 500;
 
 export const TR: Record<Lang, GiftTranslation> = {
   en: {
-    kicker: "Christmas gift",
+    kicker: "Gift idea",
     title: "Give a Fuzzy Berry portrait",
     sub: "A gift voucher for a hand-painted 3D pet portrait. It is ready the moment you pay, so it's never too late to give one.",
     amountLabel: "Choose an amount",
@@ -105,7 +105,7 @@ export const TR: Record<Lang, GiftTranslation> = {
     deliveryNoteNow: "We're sending the gift to {email} now.",
     deliveryNoteLater: "We'll send the gift to {email} on {date}.",
     messageLabel: "A personal message (optional)",
-    messagePlaceholder: "Merry Christmas! …",
+    messagePlaceholder: "For you, with love! …",
     senderLabel: "From (optional)",
     senderPlaceholder: "Your name, so they know who it's from",
     pay: "Buy voucher",
@@ -154,7 +154,7 @@ export const TR: Record<Lang, GiftTranslation> = {
     returns: "Return Policy",
   },
   de: {
-    kicker: "Weihnachtsgeschenk",
+    kicker: "Geschenkidee",
     title: "Verschenken Sie ein Porträt",
     sub: "Ein Geschenkgutschein für ein handgemaltes 3D-Haustierporträt. Er ist sofort nach der Zahlung bereit, es ist also nie zu spät zum Verschenken.",
     amountLabel: "Betrag wählen",
@@ -187,7 +187,7 @@ export const TR: Record<Lang, GiftTranslation> = {
     deliveryNoteNow: "Wir schicken das Geschenk jetzt an {email}.",
     deliveryNoteLater: "Wir schicken das Geschenk am {date} an {email}.",
     messageLabel: "Persönliche Nachricht (optional)",
-    messagePlaceholder: "Frohe Weihnachten! …",
+    messagePlaceholder: "Für dich, von Herzen! …",
     senderLabel: "Von (optional)",
     senderPlaceholder: "Ihr Name, damit man weiß, von wem es ist",
     pay: "Gutschein kaufen",

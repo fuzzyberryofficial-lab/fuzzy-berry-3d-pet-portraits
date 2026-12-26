@@ -35,7 +35,7 @@ export default function GiftOpenPage({ demo = false }: { demo?: boolean }) {
         amountEur: 100,
         recipientName: "Coco",
         senderName: "Anna",
-        message: "Frohe Weihnachten! 🎄",
+        message: "Für dich, von Herzen! 🐾",
         expiresAt: Math.floor(threeYears.getTime() / 1000),
       });
       setView("ready");

@@ -40,8 +40,6 @@
 }
 
 .block {
-  border-left: 3px solid var(--plum-badge, #c9a3d9);
-  padding-left: 20px;
   margin: 0 0 28px;
 }
 

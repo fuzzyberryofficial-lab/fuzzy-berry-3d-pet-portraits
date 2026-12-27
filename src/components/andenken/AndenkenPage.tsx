@@ -25,38 +25,18 @@ const SIDE_BY_SIDE = [
   { src: "p_pom", alt: "Zwergspitz neben seinem Porträt" },
 ];
 
-const svg = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
-
 const CARDS = [
   {
     title: "Ein Foto genügt",
     text: "Das Gesicht sollte gut zu erkennen sein, mehr braucht es nicht.",
-    icon: (
-      <svg {...svg} aria-hidden="true">
-        <path d="M4 8h3l2-2.5h6L17 8h3v11H4z" />
-        <circle cx="12" cy="13" r="3.5" />
-      </svg>
-    ),
   },
   {
     title: "Von Hand gemalt",
     text: "Schicht für Schicht, in etwa drei Wochen.",
-    icon: (
-      <svg {...svg} aria-hidden="true">
-        <path d="M14.5 4.5l5 5L11 18l-5-5z" />
-        <path d="M6 13c-2 0-3 1.5-3 3.5S2 20 2 20s3.5.5 5-1 1.5-3 1-4" />
-      </svg>
-    ),
   },
   {
     title: "Sicher verschickt",
     text: "Innerhalb der EU kostenlos.",
-    icon: (
-      <svg {...svg} aria-hidden="true">
-        <path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z" />
-        <path d="M3 7.5L12 12l9-4.5M12 12v9" />
-      </svg>
-    ),
   },
 ];
 
@@ -136,7 +116,6 @@ export default function AndenkenPage() {
       <section className={styles.icons}>
         {CARDS.map((c) => (
           <div key={c.title} className={styles.iconCard}>
-            {c.icon}
             <h3>{c.title}</h3>
             <p>{c.text}</p>
           </div>

@@ -4,11 +4,9 @@ export interface AboutTranslation extends NavTranslation {
   kicker: string;
   title: string;
   cocoAlt: string;
-  p1: string;
-  p2: string;
-  p3: string;
-  p4: string;
-  p5: string;
+  lead: string;
+  blocks: { title: string; text: string }[];
+  signoff: string;
   privacy: string;
   returns: string;
 }
@@ -26,11 +24,13 @@ export const TR: Record<Lang, AboutTranslation> = {
     kicker: "Our Story",
     title: "The Story Behind Fuzzy Berry",
     cocoAlt: "Coco, the pet who started it all",
-    p1: "Every pet leaves an indelible mark on our hearts.",
-    p2: "Fuzzy Berry began with Coco, my 16-year-old companion. Wanting to freeze time and preserve his gentle gaze, I began experimenting with multi-layered hand-painting on clear acrylic.",
-    p3: "What started as a personal homage soon became our studio's core passion: transforming cherished pet memories into 3D fine art.",
-    p4: "Every portrait still begins the exact same way: a quiet look at a photograph, and the question of how to hold onto that one expression forever. Before a single layer is painted, we spend hours studying the depth in their eyes, the direction of their fur, and the gentle tilt of their head.",
-    p5: "Six acrylic layers later, what comes off the easel isn't a print. It's a small, living memory built by hand, crafted to last a lifetime. That's the promise we make with every portrait we package.",
+    lead: "Every pet leaves paw prints on our hearts.",
+    blocks: [
+      { title: "It all began with Coco", text: "Coco was by my side for 16 years. I wanted to keep his gentle look forever. So I started painting on clear acrylic." },
+      { title: "How we paint today", text: "Every portrait starts with your photo. We look closely: the eyes, the fur, the tilt of the head. Then we paint, layer by layer." },
+      { title: "A picture that stays", text: "Six layers later, it's not a print. It's a picture that almost breathes. Made to last a lifetime." },
+    ],
+    signoff: "With love, Luna",
     privacy: "Privacy Policy",
     returns: "Return Policy",
   },
@@ -46,11 +46,13 @@ export const TR: Record<Lang, AboutTranslation> = {
     kicker: "Unsere Geschichte",
     title: "Die Geschichte von Fuzzy Berry",
     cocoAlt: "Coco, das Haustier, mit dem alles begann",
-    p1: "Jedes Haustier hinterlässt Spuren in unserem Herzen, die nie verblassen.",
-    p2: "Fuzzy Berry begann mit Coco, meinem 16 Jahre alten Begleiter. Ich wollte die gemeinsame Zeit festhalten und seinen sanften Blick bewahren. So fing ich an, mit mehrschichtiger Handmalerei auf klarem Acryl zu experimentieren.",
-    p3: "Aus der Erinnerung an Coco wurde unsere Herzensarbeit.",
-    p4: "Jedes Porträt beginnt mit dem Foto. Wir schauen genau hin: Augen, Fell, Kopfhaltung. Dann malen wir die erste Schicht.",
-    p5: "Sechs Schichten später: kein Druck, sondern ein Bild, das fast lebt. Für ein ganzes Leben.",
+    lead: "Jedes Haustier hinterlässt Spuren im Herzen.",
+    blocks: [
+      { title: "Alles begann mit Coco", text: "Coco war 16 Jahre an meiner Seite. Ich wollte seinen sanften Blick für immer festhalten. So begann ich, auf klares Acryl zu malen." },
+      { title: "So malen wir heute", text: "Jedes Porträt beginnt mit Ihrem Foto. Wir schauen genau hin: Augen, Fell, Kopfhaltung. Dann malen wir Schicht für Schicht." },
+      { title: "Ein Bild, das bleibt", text: "Sechs Schichten später: kein Druck, sondern ein Bild, das fast lebt. Für ein ganzes Leben." },
+    ],
+    signoff: "Von Herzen, Luna",
     privacy: "Datenschutz",
     returns: "Rückgaberecht",
   },

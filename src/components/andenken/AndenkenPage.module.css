@@ -1,0 +1,129 @@
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 6vw 40px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+.heroText h1 {
+  margin: 6px 0 16px;
+}
+.lead {
+  font-size: 19px;
+  line-height: 1.6;
+  margin: 0 0 24px;
+  max-width: 520px;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.video {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 720 / 954;
+  margin: 0 auto;
+  border-radius: 24px;
+  border: 3px solid var(--ink);
+  object-fit: cover;
+}
+.icons {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 6vw 56px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.iconCard {
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+}
+.iconCard svg {
+  width: 44px;
+  height: 44px;
+  color: var(--berry);
+  margin-bottom: 10px;
+}
+.iconCard h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+.iconCard p {
+  margin: 0;
+  opacity: 0.85;
+}
+.giftStrip {
+  max-width: 820px;
+  margin: 0 auto;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.giftStrip h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+.giftStrip p {
+  margin: 0;
+  opacity: 0.85;
+}
+.faq {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.faq details {
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 14px 20px;
+  margin-bottom: 12px;
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.faq details p {
+  margin: 10px 0 0;
+  opacity: 0.85;
+}
+.end {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 6vw;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 36px;
+    text-align: center;
+  }
+  .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .buttons {
+    justify-content: center;
+  }
+  .icons {
+    grid-template-columns: 1fr;
+  }
+  .giftStrip {
+    flex-direction: column;
+    text-align: center;
+  }
+}

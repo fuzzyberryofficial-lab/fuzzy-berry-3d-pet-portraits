@@ -3,6 +3,7 @@ import styles from "./site.module.css";
 import SocialIcons from "./SocialIcons";
 import CookieSettingsButton from "./CookieSettingsButton";
 import FloatingContact from "./FloatingContact";
+import AndenkenFooterLink from "./AndenkenFooterLink";
 
 interface FooterLink {
   href: string;
@@ -27,6 +28,7 @@ export default function SiteFooter({ links, social, floating = true }: SiteFoote
             {link.label}
           </Link>
         ))}
+        <AndenkenFooterLink />
         <CookieSettingsButton />
       </div>
       {social && <SocialIcons className={styles.footerSocial} />}

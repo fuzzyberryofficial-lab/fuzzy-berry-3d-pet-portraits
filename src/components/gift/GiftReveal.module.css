@@ -69,9 +69,9 @@
   margin-left: -126px;
   z-index: 1;
   background: var(--surface);
-  border: 2px solid var(--ink);
-  border-radius: 18px;
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 1px solid var(--line, #e2ddd6);
+  border-radius: 4px;
+  box-shadow: none;
   overflow: hidden;
   /* tucked inside the box: narrower than the box so no edge peeks out */
   transform-origin: 50% 100%;
@@ -88,11 +88,11 @@
 
 .cardBand {
   background: var(--sun);
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line, #e2ddd6);
   padding: 8px 12px;
   text-align: center;
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   font-size: 16px;
   color: var(--ink);
 }
@@ -116,7 +116,7 @@
 
 .cardAmount {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   font-size: 46px;
   line-height: 1;
 }
@@ -124,8 +124,8 @@
 .cardCode {
   margin-top: 4px;
   padding: 7px 12px;
-  border: 2px dashed var(--ink);
-  border-radius: 12px;
+  border: 1px dashed var(--line, #e2ddd6);
+  border-radius: 4px;
   font-weight: 700;
   font-size: 16px;
   letter-spacing: 0.06em;
@@ -156,14 +156,14 @@
 .box:focus-visible {
   outline: 3px solid var(--berry);
   outline-offset: -3px;
-  border-radius: 12px;
+  border-radius: 4px;
 }
 
 .boxBody,
 .lid {
   position: absolute;
   left: 50%;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line, #e2ddd6);
 }
 
 .boxBody {
@@ -186,8 +186,8 @@
   width: 30px;
   margin-left: -16px;
   background: #ffd75e;
-  border-left: 2px solid var(--ink);
-  border-right: 2px solid var(--ink);
+  border-left: 1px solid var(--line, #e2ddd6);
+  border-right: 1px solid var(--line, #e2ddd6);
 }
 
 .lid {
@@ -196,7 +196,7 @@
   height: 46px;
   margin-left: -110px;
   background: #bd2433;
-  border-radius: 12px;
+  border-radius: 4px;
   z-index: 3;
   transition:
     transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1),
@@ -307,7 +307,7 @@
 .forLine {
   margin: 0;
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   font-size: 22px;
 }
 

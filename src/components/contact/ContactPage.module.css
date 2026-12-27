@@ -13,7 +13,7 @@
 
 .title {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   margin: 0 0 20px;
   font-size: 40px;
 }
@@ -56,8 +56,8 @@
 
 .thanksBox {
   background: var(--mint);
-  border: 3px solid var(--ink);
-  border-radius: 20px;
+  border: 1px solid var(--line, #e2ddd6);
+  border-radius: 4px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -68,7 +68,7 @@
 
 .thanksTitle {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   font-size: 22px;
   margin-bottom: 8px;
 }

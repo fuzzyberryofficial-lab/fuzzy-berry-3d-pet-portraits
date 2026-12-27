@@ -16,9 +16,9 @@
 
 .slider {
   position: relative;
-  border-radius: 18px;
+  border-radius: 4px;
   overflow: hidden;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line, #e2ddd6);
   user-select: none;
 }
 
@@ -41,7 +41,7 @@
   width: 3px;
   margin-left: -1.5px;
   background: var(--surface);
-  box-shadow: 0 0 0 1.5px var(--ink);
+  box-shadow: none;
   pointer-events: none;
 }
 
@@ -54,7 +54,7 @@
   height: 38px;
   border-radius: 50%;
   background: var(--surface);
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line, #e2ddd6);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -91,7 +91,7 @@
   white-space: nowrap;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line, #e2ddd6);
   color: var(--ink);
 }
 
@@ -139,8 +139,8 @@
 }
 
 .thumbImg {
-  border-radius: 12px;
-  border: 2px solid var(--ink);
+  border-radius: 4px;
+  border: 1px solid var(--line, #e2ddd6);
 }
 
 .thumbOn .thumbImg {
@@ -159,5 +159,5 @@
 .thumb:focus-visible {
   outline: 3px solid var(--berry);
   outline-offset: 3px;
-  border-radius: 12px;
+  border-radius: 4px;
 }

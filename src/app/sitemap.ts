@@ -3,6 +3,8 @@ import { SITE_URL } from "@/lib/site";
 import { DE_PAGES, pathForLang } from "@/lib/langRoutes";
 
 const EN_ONLY = ["/checkout"];
+// German-only pages (no English version yet).
+const DE_ONLY = ["/de/andenken"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
@@ -14,5 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { url: url(de), changeFrequency: "weekly" as const, priority: path === "/" ? 1 : 0.7, alternates },
     ];
   });
-  return [...pairs, ...EN_ONLY.map((path) => ({ url: url(path), changeFrequency: "weekly" as const, priority: 0.7 }))];
+  const single = [...EN_ONLY, ...DE_ONLY].map((path) => ({ url: url(path), changeFrequency: "weekly" as const, priority: 0.7 }));
+  return [...pairs, ...single];
 }

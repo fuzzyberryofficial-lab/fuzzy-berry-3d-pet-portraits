@@ -164,7 +164,7 @@ export const TR: Record<Lang, GiftTranslation> = {
       179: "Einzeltier\n20×20 cm",
       199: "Einzeltier\n25×25 cm",
       209: "Einzeltier\n30×30 cm",
-      229: "Körper\n30×30 cm",
+      229: "Halb- / Ganzkörper\n30×30 cm",
       279: "Zwei Tiere\n20×40 cm",
       329: "Drei Tiere\n20×40 cm",
     },
@@ -211,7 +211,7 @@ export const TR: Record<Lang, GiftTranslation> = {
     savePicture: "Als Bild speichern",
     redeemNow: "Jetzt einlösen",
     keepSafe:
-      "Einlösbar im Checkout im Feld „Rabattcode“, in einer Bestellung. Speichern Sie diese Seite als Lesezeichen oder sichern Sie das Bild, damit Sie den Code jederzeit wiederfinden.",
+      "Geben Sie den Code bei der Bestellung unter „Rabattcode“ ein. Er gilt für eine Bestellung. Speichern Sie am besten das Bild.",
     pendingBody:
       "Ihre Zahlung ist eingegangen und wir erstellen gerade Ihren Code. Er erscheint gleich hier. Falls nicht, schreiben Sie uns bitte über die Kontaktseite.",
     shareTitle: "Verschenken",
@@ -226,7 +226,7 @@ export const TR: Record<Lang, GiftTranslation> = {
     recipientTitle: "Ein Geschenk für Sie!",
     recipientBody: "Öffnen Sie die Box und sehen Sie, was darin steckt.",
     recipientNote:
-      "Lösen Sie den Code im Checkout im Feld „Rabattcode“ ein, in einer Bestellung. Speichern Sie diese Seite oder notieren Sie sich den Code.",
+      "Viel Freude damit! Geben Sie den Code bei der Bestellung unter „Rabattcode“ ein. Er gilt für eine Bestellung.",
     orderNow: "Porträt bestellen",
     linkInvalid: "Dieser Geschenk-Link ist ungültig. Bitte prüfen Sie, ob Sie den ganzen Link kopiert haben.",
     loading: "Ihr Geschenk wird geladen …",

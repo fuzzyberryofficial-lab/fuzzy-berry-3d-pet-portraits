@@ -5,7 +5,7 @@ import GiftCardPage from "@/components/gift/GiftCardPage";
 export const metadata: Metadata = {
   title: { absolute: "Geschenkgutschein für Hunde- und Katzenbesitzer | FuzzyBerry" },
   description:
-    "Verschenken Sie ein handgemaltes 3D-Haustierporträt: Gutscheine ab €25, sofort nach der Zahlung bereit, per E-Mail zum Wunschtermin, 3 Jahre gültig.",
+    "Verschenken Sie ein handgemaltes 3D-Haustierporträt: Gutscheine ab 25 €, sofort nach der Zahlung bereit, per E-Mail zum Wunschtermin, 3 Jahre gültig.",
   alternates: langAlternates("/gift-card", "de"),
 };
 

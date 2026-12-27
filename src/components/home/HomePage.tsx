@@ -203,11 +203,9 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
         </div>
       </section>
 
-      <div className={siteStyles.stripe} />
 
       <TrustStrip lang={lang} />
 
-      <div className={siteStyles.stripe} />
 
       <section className={`${styles.section} ${styles.baSection}`}>
         <p className={siteStyles.kicker} style={{ textAlign: "center", display: "block" }}>
@@ -218,7 +216,6 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
         <BeforeAfter isEn={isEn} photoLabel={t.baPhoto} paintedLabel={t.baPainted} />
       </section>
 
-      <div className={siteStyles.stripe} />
 
       <Reveal>
         <section className={`${styles.section} ${styles.mintSection}`}>
@@ -266,7 +263,6 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
         </section>
       </Reveal>
 
-      <div className={siteStyles.stripe} />
 
       <Reveal>
         <section className={styles.section}>
@@ -320,7 +316,6 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
 
       {instagramPosts.length > 0 && (
         <>
-          <div className={siteStyles.stripe} />
 
           <Reveal>
             <section className={styles.section}>

@@ -96,7 +96,7 @@ export const TR: Record<Lang, HomeTranslation> = {
     heroPriceLine: "ab 179 €, ca. 3 Wochen Handmalerei",
     baKicker: "Echte Porträts",
     baTitle: "Vom Foto zum Kunstwerk",
-    baSub: "Aus Ihrem Foto wird ein handgemaltes Bild, Schicht für Schicht auf Acryl.",
+    baSub: "Vom Foto zum handgemalten Bild auf Acryl.",
     baPhoto: "Das Foto",
     baPainted: "Das Porträt",
     styleKicker: "Sie lieben Ihr Tier. Wir malen es",

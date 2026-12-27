@@ -211,7 +211,7 @@ export const TR: Record<Lang, GiftTranslation> = {
     savePicture: "Als Bild speichern",
     redeemNow: "Jetzt einlösen",
     keepSafe:
-      "Geben Sie den Code bei der Bestellung im Feld „Rabattcode“ ein. Er wird in einer Bestellung eingelöst. Speichern Sie diese Seite als Lesezeichen oder sichern Sie das Bild, damit Sie den Code jederzeit wiederfinden.",
+      "Code bei der Bestellung im Feld „Rabattcode“ eingeben. Gilt für eine Bestellung. Speichern Sie das Bild, damit Sie den Code wiederfinden.",
     pendingBody:
       "Ihre Zahlung ist eingegangen und wir erstellen gerade Ihren Code. Er erscheint gleich hier. Falls nicht, schreiben Sie uns bitte über die Kontaktseite.",
     shareTitle: "Verschenken",
@@ -226,7 +226,7 @@ export const TR: Record<Lang, GiftTranslation> = {
     recipientTitle: "Ein Geschenk für Sie!",
     recipientBody: "Öffnen Sie die Box und sehen Sie, was darin steckt.",
     recipientNote:
-      "Geben Sie den Code bei der Bestellung im Feld „Rabattcode“ ein. Er wird in einer Bestellung eingelöst. Speichern Sie diese Seite oder notieren Sie sich den Code.",
+      "Code bei der Bestellung im Feld „Rabattcode“ eingeben. Gilt für eine Bestellung.",
     orderNow: "Porträt bestellen",
     linkInvalid: "Dieser Geschenk-Link ist ungültig. Bitte prüfen Sie, ob Sie den ganzen Link kopiert haben.",
     loading: "Ihr Geschenk wird geladen …",

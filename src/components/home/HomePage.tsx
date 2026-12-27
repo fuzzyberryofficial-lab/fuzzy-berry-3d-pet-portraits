@@ -147,7 +147,7 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
         {
           n: "2",
           title: "Hochwertiger Aufsteller",
-          text: "Ein Aufsteller aus Holz oder Acryl, damit Sie Ihr Porträt sofort hinstellen können.",
+          text: "Ein Aufsteller aus Holz oder Acryl.",
           color: "var(--plum-badge)",
           numColor: "#fff",
         },

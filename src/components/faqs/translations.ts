@@ -216,7 +216,7 @@ export const FAQ_DE: FaqGroup[] = [
           },
           {
             title: "In Ihren Händen",
-            caption: "Packen Sie Ihr Porträt aus und geben Sie ihm einen schönen Platz.",
+            caption: "Auspacken und aufstellen.",
             icon: "enjoy",
           },
         ],
@@ -237,7 +237,7 @@ export const FAQ_DE: FaqGroup[] = [
         bullets: [
           "Echte Handarbeit: Kein Druck. Jede einzelne Schicht wird von Hand auf klares Acryl gemalt",
           "Leuchtender 3D-Effekt: Licht durchdringt die Schichten und lässt Augen und Fell lebendig wirken",
-          "Ein Erinnerungsstück für jeden Tag: Es passt in jeden Raum und wirkt auch nach Jahren noch",
+          "Modernes Erinnerungsstück: Passt in jeden Raum, ein Leben lang",
         ],
       },
       {
@@ -245,7 +245,7 @@ export const FAQ_DE: FaqGroup[] = [
         summary: "Ja, sehr gerne. Mit besonderer Sorgfalt, um die Erinnerung an Ihr Tier zu ehren.",
         bullets: [
           "Geben Sie uns einfach bei der Bestellung oder beim Senden Ihrer Fotos Bescheid",
-          "Es liegt uns sehr am Herzen, das Wesen Ihres Tieres einzufangen, damit Ihnen das Porträt viel bedeutet",
+          "Wir malen es mit besonderer Sorgfalt",
         ],
       },
     ],

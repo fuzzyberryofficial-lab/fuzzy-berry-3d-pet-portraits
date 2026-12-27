@@ -217,7 +217,7 @@ export const TR: Record<Lang, Translation> = {
     thankYou: "Danke,",
     backToFuzzy: "Zurück zu Fuzzy Berry",
     doneBody:
-      "Wir melden uns persönlich bei Ihnen, um das Foto abzustimmen, bevor wir mit dem Malen beginnen. Das Malen dauert etwa 3 Wochen, dazu kommt der Versand. Wir freuen uns sehr, Ihr Tier für Sie malen zu dürfen.",
+      "Wir melden uns, um das Foto mit Ihnen abzustimmen. Dann malen wir etwa 3 Wochen, danach geht es in den Versand.",
     confirmationSent: "Bestätigung gesendet an",
     single: { kicker: "Einzeltier", title: "Einzeltier-Porträt", body: "Ein Begleiter ganz im Mittelpunkt." },
     multi: { kicker: "Mehrere Tiere", title: "Mehrtier-Porträt", body: "Ihre ganze Bande, gemeinsam auf einem Bild." },

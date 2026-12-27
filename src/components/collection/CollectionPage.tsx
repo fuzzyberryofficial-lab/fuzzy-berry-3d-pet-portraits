@@ -154,8 +154,8 @@ export default function CollectionPage() {
         <h1 className={styles.pageTitle} data-nofit>{en ? "Choose who we get to paint." : "Wählen Sie, wen wir malen dürfen."}</h1>
         <p className={styles.pageSub}>
           {en
-            ? "Every portrait is hand-painted on six layers of acrylic. Prices include shipping, a frame is optional for €20."
-            : "Alle Porträts sind von Hand auf sechs Schichten Acryl gemalt. Preise inklusive Versand, Rahmen optional für 20 €."}
+            ? "Every portrait is hand-painted on six layers of acrylic. Prices include shipping within the EU, a frame is optional for €20."
+            : "Alle Porträts sind von Hand auf sechs Schichten Acryl gemalt. Preise inklusive Versand innerhalb der EU, Rahmen optional für 20 €."}
         </p>
       </section>
 
@@ -187,7 +187,7 @@ export default function CollectionPage() {
           <div className={styles.wrap}>
             <h2 className={styles.sectionTitle}>{en ? "Side by side with their portrait" : "Seite an Seite mit ihrem Porträt"}</h2>
             <p className={styles.sectionSub}>
-              {en ? "Our customers' pets, sitting beside their portraits." : "Die Tiere unserer Kunden, direkt neben ihrem Porträt."}
+              {en ? "Real photos, right beside their portraits." : "Echte Fotos, direkt neben ihrem Porträt."}
             </p>
             <div className={styles.grid4}>
               {SIDE_BY_SIDE.map((p) => (

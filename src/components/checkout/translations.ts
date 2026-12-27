@@ -175,7 +175,7 @@ export const TR: Record<Lang, Translation> = {
     uploadPh2: "+ Weiteres Foto (optional)",
     uploadPh3: "+ Drittes Foto (optional)",
     uploadHint: "Antippen oder Foto hierher ziehen",
-    photoTipsNote: "🐾 Tipp: Ihr Lieblingsfoto von Ihrem Fellfreund: scharf und mit gut sichtbarem Schnäuzchen 💛",
+    photoTipsNote: "🐾 Tipp: Am besten ein scharfes Foto, auf dem das Gesicht gut zu sehen ist.",
     photoOptionalNote: "Noch kein Foto zur Hand? Schicken Sie es uns einfach nach der Bestellung per E-Mail.",
     notesLabel: "Hinweise für unsere Künstler",
     back: "Zurück",
@@ -217,7 +217,7 @@ export const TR: Record<Lang, Translation> = {
     thankYou: "Danke,",
     backToFuzzy: "Zurück zu Fuzzy Berry",
     doneBody:
-      "Wir melden uns persönlich, um das Foto mit Ihnen abzustimmen, bevor unser Künstler beginnt. Die Handmalerei dauert 2 bis 3 Wochen, dazu kommt der Versand. Wir freuen uns schon sehr darauf, gemeinsam mit Ihnen das Tier zu feiern, das Ihnen so viel bedeutet.",
+      "Wir melden uns persönlich bei Ihnen, um das Foto abzustimmen, bevor wir mit dem Malen beginnen. Das Malen dauert etwa 3 Wochen, dazu kommt der Versand. Wir freuen uns sehr, Ihr Tier für Sie malen zu dürfen.",
     confirmationSent: "Bestätigung gesendet an",
     single: { kicker: "Einzeltier", title: "Einzeltier-Porträt", body: "Ein Begleiter ganz im Mittelpunkt." },
     multi: { kicker: "Mehrere Tiere", title: "Mehrtier-Porträt", body: "Ihre ganze Bande, gemeinsam auf einem Bild." },

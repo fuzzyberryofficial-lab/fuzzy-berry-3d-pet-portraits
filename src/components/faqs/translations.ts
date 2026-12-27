@@ -206,7 +206,7 @@ export const FAQ_DE: FaqGroup[] = [
           },
           {
             title: "Schicht für Schicht handgemalt",
-            caption: "Nach Ihrer Freigabe geht es los! Jedes Porträt braucht etwa 3 Wochen, denn jede Acrylschicht muss in Ruhe trocknen und aushärten. Das sorgt für feine 3D-Details.",
+            caption: "Nach Ihrer Freigabe geht es los. Jedes Porträt braucht etwa 3 Wochen, denn jede Acrylschicht muss in Ruhe trocknen und aushärten. Das sorgt für feine 3D-Details.",
             icon: "paint",
           },
           {
@@ -216,7 +216,7 @@ export const FAQ_DE: FaqGroup[] = [
           },
           {
             title: "In Ihren Händen",
-            caption: "Packen Sie Ihr einzigartiges Porträt aus und genießen Sie es!",
+            caption: "Packen Sie Ihr Porträt aus und geben Sie ihm einen schönen Platz.",
             icon: "enjoy",
           },
         ],
@@ -224,11 +224,11 @@ export const FAQ_DE: FaqGroup[] = [
       {
         q: "Welches Foto eignet sich am besten für mein Porträt?",
         photoGuide: true,
-        summary: "Helle, scharfe Nahaufnahmen funktionieren am besten!",
+        summary: "Helle, scharfe Nahaufnahmen eignen sich am besten.",
         bullets: [
           "Natürliches Licht und scharfer Fokus: Augen und Fell sind klar erkennbar.",
           "Auf Augenhöhe fotografiert: So werden der echte Ausdruck und die 3D-Tiefe am besten eingefangen.",
-          "Unsicher? Schicken Sie uns 2 bis 3 Favoriten, dann helfen wir Ihnen bei der Auswahl!",
+          "Unsicher? Schicken Sie uns 2 bis 3 Lieblingsfotos, dann helfen wir Ihnen bei der Auswahl.",
         ],
       },
       {
@@ -237,7 +237,7 @@ export const FAQ_DE: FaqGroup[] = [
         bullets: [
           "Echte Handarbeit: Kein Druck. Jede einzelne Schicht wird von Hand auf klares Acryl gemalt",
           "Leuchtender 3D-Effekt: Licht durchdringt die Schichten und lässt Augen und Fell lebendig wirken",
-          "Modernes Erinnerungsstück: Ein elegantes, zeitloses Kunstwerk, das jeden Raum aufwertet",
+          "Ein Erinnerungsstück für jeden Tag: Es passt in jeden Raum und wirkt auch nach Jahren noch",
         ],
       },
       {
@@ -245,7 +245,7 @@ export const FAQ_DE: FaqGroup[] = [
         summary: "Ja, sehr gerne. Mit besonderer Sorgfalt, um die Erinnerung an Ihr Tier zu ehren.",
         bullets: [
           "Geben Sie uns einfach bei der Bestellung oder beim Senden Ihrer Fotos Bescheid",
-          "Es liegt uns besonders am Herzen, das Wesen Ihres Tieres einzufangen und ein bedeutungsvolles Andenken für Sie zu schaffen",
+          "Es liegt uns sehr am Herzen, das Wesen Ihres Tieres einzufangen, damit Ihnen das Porträt viel bedeutet",
         ],
       },
     ],
@@ -285,7 +285,7 @@ export const FAQ_DE: FaqGroup[] = [
       },
       {
         q: "Kann ich meine Bestellung beschleunigen lassen?",
-        summary: "Eine Expressanfertigung bieten wir nicht standardmäßig an, aber wir versuchen immer zu helfen!",
+        summary: "Eine Expressanfertigung bieten wir nicht standardmäßig an, aber wir versuchen immer zu helfen.",
         bullets: [
           "Präzise Handarbeit braucht Zeit: Jede Schicht muss einzeln trocknen und aushärten",
           "Brauchen Sie es bis zu einem bestimmten Termin? Schreiben Sie uns vor der Bestellung. Wenn es unser Zeitplan erlaubt, tun wir unser Möglichstes",
@@ -298,10 +298,10 @@ export const FAQ_DE: FaqGroup[] = [
     items: [
       {
         q: "Eignet sich ein Fuzzy-Berry-Porträt als Geschenk? Können Sie direkt an die beschenkte Person liefern?",
-        summary: "Ja! Es ist eines unserer beliebtesten Geschenke, und wir liefern gerne direkt an die beschenkte Person!",
+        summary: "Ja, es ist eines unserer beliebtesten Geschenke, und wir liefern gerne direkt an die beschenkte Person.",
         bullets: [
           "Direktversand: Geben Sie im Checkout einfach die Adresse der beschenkten Person an",
-          "Besondere Wünsche? Schreiben Sie sie in die Bestellhinweise oder senden Sie uns eine Nachricht. Wir schauen gern, was möglich ist!",
+          "Besondere Wünsche? Schreiben Sie sie in die Bestellhinweise oder senden Sie uns eine Nachricht. Wir schauen gern, was möglich ist.",
         ],
       },
       {

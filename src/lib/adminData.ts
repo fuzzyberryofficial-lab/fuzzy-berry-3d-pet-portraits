@@ -305,7 +305,7 @@ export const DEFAULT_ANNOUNCEMENT: AnnouncementSettings = {
   enabled: true,
   textEn: "✨ Free shipping within the EU ✨",
   textDe: "✨ Kostenloser Versand innerhalb der EU ✨",
-  bgColor: "#3d2b22",
+  bgColor: "#7a2626",
   textColor: "#ffe9a3",
 };
 

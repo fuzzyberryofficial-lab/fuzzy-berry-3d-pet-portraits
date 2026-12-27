@@ -2,12 +2,12 @@
   --bg: #faf6ef;
   --surface: #ffffff;
   --line: #e2ddd6;
-  --ink: #3d2b22;
+  --ink: #3f3631;
   --berry: #7a2626;
   --berry-dark: #5c1c1c;
   --sun: #f4efe9;
   --mint: #f6f4f1;
-  --plum: #3d2b22;
+  --plum: #7a2626;
   --plum-badge: #7a2626;
   --navy: #7a2626;
   background: var(--bg);
@@ -364,7 +364,7 @@
 }
 
 .btnPrimary:hover {
-  background: #7a2626;
+  background: #5c1c1c;
   box-shadow: none;
 }
 

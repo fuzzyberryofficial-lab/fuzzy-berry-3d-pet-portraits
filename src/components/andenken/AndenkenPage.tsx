@@ -1,10 +1,12 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { baloo, poppins } from "../site/fonts";
 import Link from "@/components/site/LocalLink";
 import siteStyles from "../site/site.module.css";
-import styles from "../collection/CollectionPage.module.css";
+import cStyles from "../collection/CollectionPage.module.css";
+import styles from "./AndenkenPage.module.css";
 import SiteNav from "../site/SiteNav";
 import SiteFooter from "../site/SiteFooter";
 import AskFirst from "../site/AskFirst";
@@ -12,9 +14,9 @@ import Reveal from "../site/Reveal";
 import { useLang } from "../site/useLang";
 import { TR } from "../collection/translations";
 
-// German landing page for people looking for a keepsake of their pet
-// (SEO, 2026-12-27). German only for now: there is no English version, so
-// the EN switch goes to the English home page.
+// German landing page for a keepsake of your pet (SEO, 2026-12-27). Short and
+// visual on purpose (Luna: less text). German only for now, so the EN switch
+// goes to the English home page.
 
 const SIDE_BY_SIDE = [
   { src: "p_cats", alt: "Zwei Katzen neben ihrem Porträt" },
@@ -23,35 +25,77 @@ const SIDE_BY_SIDE = [
   { src: "p_pom", alt: "Zwergspitz neben seinem Porträt" },
 ];
 
+const svg = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+
+const CARDS = [
+  {
+    title: "Ein Foto genügt",
+    text: "Das Gesicht gut erkennbar, mehr braucht es nicht.",
+    icon: (
+      <svg {...svg} aria-hidden="true">
+        <path d="M4 8h3l2-2.5h6L17 8h3v11H4z" />
+        <circle cx="12" cy="13" r="3.5" />
+      </svg>
+    ),
+  },
+  {
+    title: "Von Hand gemalt",
+    text: "Schicht für Schicht, in etwa drei Wochen.",
+    icon: (
+      <svg {...svg} aria-hidden="true">
+        <path d="M14.5 4.5l5 5L11 18l-5-5z" />
+        <path d="M6 13c-2 0-3 1.5-3 3.5S2 20 2 20s3.5.5 5-1 1.5-3 1-4" />
+      </svg>
+    ),
+  },
+  {
+    title: "Sicher verschickt",
+    text: "Innerhalb der EU kostenlos.",
+    icon: (
+      <svg {...svg} aria-hidden="true">
+        <path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z" />
+        <path d="M3 7.5L12 12l9-4.5M12 12v9" />
+      </svg>
+    ),
+  },
+];
+
 const FAQ = [
   {
     q: "Kann ich auch ein älteres oder unscharfes Foto schicken?",
-    a: "Ja, schicken Sie es uns gern. Wir sagen Ihnen ehrlich, ob es für ein Portrait reicht.",
+    a: "Ja, schicken Sie es uns gern. Wir sagen Ihnen ehrlich, ob es für ein Porträt reicht.",
   },
   { q: "Wie lange dauert es?", a: "Etwa drei Wochen Handarbeit, dazu kommt der Versand." },
-  { q: "Was kostet ein Portrait?", a: "Ab 179 €. Alle Größen und Preise finden Sie in unserer Kollektion." },
+  { q: "Was kostet ein Porträt?", a: "Ab 179 €. Alle Größen und Preise finden Sie in unserer Kollektion." },
 ];
-
-const prose = { maxWidth: 680, margin: "0 auto", fontSize: 17, lineHeight: 1.7, display: "grid", gap: 14 } as const;
 
 export default function AndenkenPage() {
   const [, setLang] = useLang();
   const router = useRouter();
+  const videoRef = useRef<HTMLVideoElement>(null);
   const t = TR.de;
+
+  // Same muted autoplay nudge as the home page hero (iOS / Low Power Mode).
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    const tryPlay = () => v.play().catch(() => {});
+    tryPlay();
+    v.addEventListener("canplay", tryPlay);
+    document.addEventListener("pointerdown", tryPlay, { once: true });
+    return () => v.removeEventListener("canplay", tryPlay);
+  }, []);
+
   const onLangChange = (next: "en" | "de") => {
     setLang(next);
     if (next === "en") router.push("/");
   };
 
-  const buttons = (
-    <div className={styles.ctaRow}>
-      <Link href="/de/collection" className={`${siteStyles.btn} ${siteStyles.btnPrimary}`}>
-        Portrait bestellen
-      </Link>
-      <Link href="/de/gift-card" className={`${siteStyles.btn} ${siteStyles.btnOutline}`}>
-        Geschenkgutschein
-      </Link>
-    </div>
+  const giftBtn = (
+    <Link href="/de/gift-card" className={`${siteStyles.btn} ${siteStyles.btnOutline}`}>
+      Geschenkgutschein
+    </Link>
   );
 
   return (
@@ -59,32 +103,54 @@ export default function AndenkenPage() {
       <SiteNav t={t} lang="de" onLangChange={onLangChange} current="home" />
 
       <section className={styles.hero}>
-        <p className={siteStyles.kicker}>Andenken an Ihr Haustier</p>
-        <h1 className={styles.pageTitle} data-nofit>
-          Ein Andenken, das bleibt
-        </h1>
-        <div style={prose}>
-          <p>
-            Wenn ein geliebtes Tier gegangen ist, bleibt eine Lücke, die sich mit Worten kaum beschreiben lässt. Viele
-            Menschen wünschen sich dann etwas, das sie jeden Tag sehen können. Kein Foto im Handy, sondern etwas Echtes im
-            Raum.
+        <div className={styles.heroText}>
+          <p className={siteStyles.kicker}>Andenken an Ihr Haustier</p>
+          <h1 className={cStyles.pageTitle} data-nofit>
+            Ein Andenken, das bleibt
+          </h1>
+          <p className={styles.lead}>
+            Ihr Haustier, von Hand gemalt auf Schichten aus klarem Acryl. Fast lebendig, jeden Tag bei Ihnen.
           </p>
-          <p>
-            Genau dafür malen wir unsere Portraits. Wir malen Ihr Haustier von Hand auf mehrere Schichten aus klarem
-            Acryl. Hintereinander gestellt entsteht so ein räumliches Bild, das fast lebendig wirkt.
-          </p>
+          <div className={styles.buttons}>
+            <Link href="/de/collection" className={`${siteStyles.btn} ${siteStyles.btnPrimary}`}>
+              Porträt bestellen
+            </Link>
+            {giftBtn}
+          </div>
         </div>
-        {buttons}
+        <video
+          ref={videoRef}
+          className={styles.video}
+          src="/video/pet-layers-720.mp4"
+          poster="/video/pet-layers-poster.jpg?v=2"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          disableRemotePlayback
+          aria-label="Ein Tierporträt, Schicht für Schicht auf Acryl gemalt"
+        />
+      </section>
+
+      <section className={styles.icons}>
+        {CARDS.map((c) => (
+          <div key={c.title} className={styles.iconCard}>
+            {c.icon}
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+        ))}
       </section>
 
       <Reveal>
-        <section className={`${styles.section} ${styles.tinted}`}>
-          <div className={styles.wrap}>
-            <h2 className={styles.sectionTitle}>Seite an Seite mit ihrem Portrait</h2>
-            <p className={styles.sectionSub}>Die Tiere unserer Kunden, direkt neben ihrem Portrait.</p>
-            <div className={styles.grid4}>
+        <section className={`${cStyles.section} ${cStyles.tinted}`}>
+          <div className={cStyles.wrap}>
+            <h2 className={cStyles.sectionTitle}>Seite an Seite mit ihrem Porträt</h2>
+            <p className={cStyles.sectionSub}>Echte Fotos</p>
+            <div className={cStyles.grid4}>
               {SIDE_BY_SIDE.map((p) => (
-                <figure key={p.src} className={styles.center}>
+                <figure key={p.src} className={cStyles.center}>
                   <img src={`/images/rd/${p.src}.webp`} alt={p.alt} loading="lazy" />
                 </figure>
               ))}
@@ -93,81 +159,36 @@ export default function AndenkenPage() {
         </section>
       </Reveal>
 
-      <Reveal>
-        <section className={styles.section}>
-          <div className={styles.wrap}>
-            <h2 className={styles.sectionTitle}>Ein Foto genügt</h2>
-            <div style={prose}>
-              <p>
-                Sie brauchen kein perfektes Bild. Ein Foto, auf dem man das Gesicht gut erkennt, reicht uns. Gerne helfen
-                wir Ihnen bei der Auswahl, wenn Sie mehrere Fotos haben. Schicken Sie sie uns einfach per WhatsApp oder
-                beim Bestellen.
-              </p>
+      <section className={cStyles.section}>
+        <div className={cStyles.wrap}>
+          <div className={styles.giftStrip}>
+            <div>
+              <h3>Als Geschenk</h3>
+              <p>Mit unserem Gutschein wählt die beschenkte Person das Foto selbst.</p>
             </div>
-            <div style={{ maxWidth: 680, margin: "24px auto 0" }}>
-              <AskFirst lang="de" />
-            </div>
+            {giftBtn}
           </div>
-        </section>
-      </Reveal>
+        </div>
+      </section>
 
-      <Reveal>
-        <section className={`${styles.section} ${styles.tinted}`}>
-          <div className={styles.wrap}>
-            <h2 className={styles.sectionTitle}>So entsteht Ihr Andenken</h2>
-            <ol style={{ ...prose, display: "block", paddingLeft: 24 }}>
-              <li>Sie wählen eine Größe und laden Ihr Foto hoch.</li>
-              <li>Wir malen Ihr Haustier in etwa drei Wochen von Hand, Schicht für Schicht.</li>
-              <li>
-                Wir verpacken das Portrait sorgfältig und schicken es zu Ihnen. Innerhalb der EU ist der Versand
-                kostenlos.
-              </li>
-            </ol>
+      <section className={`${cStyles.section} ${cStyles.tinted}`}>
+        <div className={cStyles.wrap}>
+          <h2 className={cStyles.sectionTitle}>Häufige Fragen</h2>
+          <div className={styles.faq}>
+            {FAQ.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
           </div>
-        </section>
-      </Reveal>
+        </div>
+      </section>
 
-      <Reveal>
-        <section className={styles.section}>
-          <div className={styles.wrap}>
-            <h2 className={styles.sectionTitle}>Für sich selbst oder als Geschenk</h2>
-            <div style={prose}>
-              <p>
-                Manchmal möchte man einem Freund oder einer Freundin zeigen, dass man an sie denkt. Ein Portrait ihres
-                Tieres kann mehr sagen als viele Worte. Wenn Sie kein Foto zur Hand haben, gibt es unseren
-                Geschenkgutschein. Die beschenkte Person sucht das Foto dann selbst aus.
-              </p>
-            </div>
-          </div>
-        </section>
-      </Reveal>
-
-      <Reveal>
-        <section className={`${styles.section} ${styles.tinted}`}>
-          <div className={styles.wrap}>
-            <h2 className={styles.sectionTitle}>Häufige Fragen</h2>
-            <div style={prose}>
-              {FAQ.map((f) => (
-                <div key={f.q} style={{ marginBottom: 20 }}>
-                  <h3 style={{ fontSize: 18, margin: "0 0 6px" }}>{f.q}</h3>
-                  <p style={{ margin: 0 }}>{f.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </Reveal>
-
-      <section className={styles.section}>
-        <div className={styles.wrap}>
-          <h2 className={styles.sectionTitle}>Wir sind für Sie da</h2>
-          <div style={prose}>
-            <p>
-              Wenn Sie Fragen haben oder einfach erzählen möchten, wer Ihr Tier war, schreiben Sie uns. Wir nehmen uns Zeit
-              für Sie.
-            </p>
-          </div>
-          {buttons}
+      <section className={cStyles.section}>
+        <div className={styles.end}>
+          <h2 className={cStyles.sectionTitle}>Fragen? Schreiben Sie uns.</h2>
+          <AskFirst lang="de" />
         </div>
       </section>
 

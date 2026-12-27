@@ -1,13 +1,13 @@
 .page {
-  --bg: #fffcf7;
+  --bg: #faf7f2;
   --surface: #ffffff;
-  --ink: #332f2a;
-  --berry: #8b5e45;
-  --berry-dark: #6e4834;
-  --sun: #f6ead6;
-  --mint: #fef3ea;
-  --plum: #ffafc7;
-  --plum-badge: #8b5e45;
+  --ink: #2b2926;
+  --berry: #1f2f5c;
+  --berry-dark: #16223f;
+  --sun: #ece4d6;
+  --mint: #f3eee6;
+  --plum: #1f2f5c;
+  --plum-badge: #1f2f5c;
   --navy: #1f2f5c;
   background: var(--bg);
   color: var(--ink);
@@ -197,7 +197,7 @@
 
 .fbBtnPrimary {
   background: var(--plum);
-  color: var(--ink);
+  color: #fff;
   border-color: transparent;
   box-shadow: 0 4px 14px rgba(51, 47, 42, 0.22);
 }

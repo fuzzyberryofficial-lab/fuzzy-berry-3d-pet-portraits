@@ -137,6 +137,7 @@
 
 .chipOn {
   background: var(--plum);
+  color: #fff;
   box-shadow: 3px 3px 0 var(--ink);
 }
 

@@ -101,6 +101,7 @@
 
 .labelPainted {
   background: var(--plum);
+  color: #fff;
 }
 
 .hint {

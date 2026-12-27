@@ -66,11 +66,12 @@
 
 /* Declining is as easy as accepting: both buttons look the same size and weight. */
 .btnAccept {
-  background: #ffafc7;
+  background: #1f2f5c;
+  color: #fff;
 }
 
 .btnAccept:hover {
-  background: #ff9cbb;
+  background: #16223f;
 }
 
 .link {

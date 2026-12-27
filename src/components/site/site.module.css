@@ -2,12 +2,12 @@
   --bg: #fffcf7;
   --surface: #ffffff;
   --ink: #332f2a;
-  --berry: #4c6fe0;
-  --berry-dark: #3854b8;
-  --sun: #ffe9a3;
+  --berry: #8b5e45;
+  --berry-dark: #6e4834;
+  --sun: #f6ead6;
   --mint: #fef3ea;
   --plum: #ffafc7;
-  --plum-badge: #cc3a64;
+  --plum-badge: #8b5e45;
   --navy: #1f2f5c;
   background: var(--bg);
   color: var(--ink);

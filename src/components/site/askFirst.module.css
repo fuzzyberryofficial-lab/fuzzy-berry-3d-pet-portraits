@@ -42,12 +42,12 @@
 
 .mail {
   font-size: 14px;
-  color: #3854b8;
+  color: #6e4834;
   text-decoration: underline;
 }
 
 .wa:focus-visible,
 .mail:focus-visible {
-  outline: 3px solid #4c6fe0;
+  outline: 3px solid #8b5e45;
   outline-offset: 2px;
 }

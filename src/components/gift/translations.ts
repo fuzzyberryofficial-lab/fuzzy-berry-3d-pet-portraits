@@ -164,7 +164,7 @@ export const TR: Record<Lang, GiftTranslation> = {
       179: "Einzeltier\n20×20 cm",
       199: "Einzeltier\n25×25 cm",
       209: "Einzeltier\n30×30 cm",
-      229: "Ganzkörper\n30×30 cm",
+      229: "Halb- / Ganzkörper\n30×30 cm",
       279: "Zwei Tiere\n20×40 cm",
       329: "Drei Tiere\n20×40 cm",
     },

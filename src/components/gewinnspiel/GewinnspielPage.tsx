@@ -21,7 +21,7 @@ const RULES: { title: string; text: string }[] = [
   },
   {
     title: "So nimmst du teil",
-    text: "Folge @fuzzyberry.official, kommentiere den Namen deines Haustiers unter dem Gewinnspiel-Beitrag und teile den Beitrag in deiner Story mit Markierung @fuzzyberry.official. Jede Person kann einmal gewinnen.",
+    text: "Folge @fuzzyberry.official, kommentiere unter dem Gewinnspiel-Beitrag mit einem Foto deines Haustiers (falls deine App noch keine Foto-Kommentare anbietet, genügt der Name deines Haustiers) und teile den Beitrag in deiner Story mit Markierung @fuzzyberry.official. Jede Person kann einmal gewinnen.",
   },
   {
     title: "Gewinne",

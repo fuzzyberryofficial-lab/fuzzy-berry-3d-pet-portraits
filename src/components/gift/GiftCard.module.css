@@ -50,7 +50,7 @@
 
 .shareBody {
   margin: 0;
-  max-width: 46ch;
+  max-width: 60ch;
   font-size: 15px;
   opacity: 0.85;
 }
@@ -86,7 +86,7 @@
 .sub {
   font-size: 17px;
   opacity: 0.8;
-  max-width: 52ch;
+  max-width: 60ch;
   margin: 0 0 32px;
 }
 

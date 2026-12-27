@@ -63,7 +63,7 @@ export const TR: Record<Lang, CollectionTranslation> = {
     pageTitle: "Einzel- & Mehrtier-Porträts",
     pageSub: "Wählen Sie Größe und Preis. Einen Rahmen können Sie im Checkout hinzufügen.",
     singleTitle: "Einzeltier-Kollektion",
-    singleSub: "Für den besten Freund in feinsten Details.",
+    singleSub: "Ihr Liebling, bis ins kleinste Detail gemalt.",
     multiTitle: "Mehrtier-Kollektion",
     multiSub: "Für alle, die mehr als einem Liebling ihr Herz geschenkt haben.",
     thType: "Typ",

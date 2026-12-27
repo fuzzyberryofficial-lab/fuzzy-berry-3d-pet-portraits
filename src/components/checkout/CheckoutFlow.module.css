@@ -1,13 +1,13 @@
 .page {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --line: #e2ddd6;
+  --bg: #faf6ef;
+  --surface: #fffdf9;
+  --line: #e4dccf;
   --ink: #141414;
   --berry: #7a2626;
   --berry-dark: #5c1c1c;
-  --sun: #f4efe9;
-  --mint: #f6f4f1;
-  --plum: #141414;
+  --sun: #efe6d8;
+  --mint: #f2ece2;
+  --plum: #7a2626;
   --plum-badge: #7a2626;
   --navy: #7a2626;
   background: var(--bg);

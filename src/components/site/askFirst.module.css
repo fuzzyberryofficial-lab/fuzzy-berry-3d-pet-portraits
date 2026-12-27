@@ -1,8 +1,8 @@
 .box {
   margin: 14px 0 0;
   padding: 12px 14px;
-  border: 1.5px dashed var(--ink, #332f2a);
-  border-radius: 14px;
+  border: 1px dashed var(--line, #e2ddd6);
+  border-radius: 4px;
   background: #fffcf7;
   max-width: 460px;
 }
@@ -28,26 +28,27 @@
   min-height: 40px;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1.5px solid var(--ink, #332f2a);
-  background: #25d366;
-  color: #0b3d1f;
+  border: 1px solid var(--line, #e2ddd6);
+  background: var(--plum, #3d2b22);
+  color: #fff !important;
+  border-color: transparent;
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
 }
 
 .wa:hover {
-  background: #1fbf5b;
+  background: #5c1c1c;
 }
 
 .mail {
   font-size: 14px;
-  color: #3854b8;
+  color: #6e4834;
   text-decoration: underline;
 }
 
 .wa:focus-visible,
 .mail:focus-visible {
-  outline: 3px solid #4c6fe0;
+  outline: 3px solid #8b5e45;
   outline-offset: 2px;
 }

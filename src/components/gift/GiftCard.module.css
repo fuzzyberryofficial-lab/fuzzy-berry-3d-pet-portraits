@@ -7,7 +7,7 @@
 /* One line on every screen: the size scales with the width instead of wrapping. */
 .title {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   font-size: clamp(18px, 6vw, 42px);
   line-height: 1.1;
   white-space: nowrap;
@@ -35,8 +35,8 @@
   margin-top: 36px;
   padding: 24px 20px;
   background: var(--mint);
-  border: 1.5px solid var(--ink);
-  border-radius: 20px;
+  border: 1px solid var(--line, #e2ddd6);
+  border-radius: 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -50,7 +50,7 @@
 
 .shareBody {
   margin: 0;
-  max-width: 46ch;
+  max-width: 60ch;
   font-size: 15px;
   opacity: 0.85;
 }
@@ -73,8 +73,8 @@
   margin-top: 4px;
   padding: 6px;
   background: #fff;
-  border: 2px solid var(--ink);
-  border-radius: 14px;
+  border: 1px solid var(--line, #e2ddd6);
+  border-radius: 4px;
 }
 
 .backRow {
@@ -86,7 +86,7 @@
 .sub {
   font-size: 17px;
   opacity: 0.8;
-  max-width: 52ch;
+  max-width: 60ch;
   margin: 0 0 32px;
 }
 
@@ -112,8 +112,8 @@
   gap: 4px;
   min-height: 84px;
   padding: 12px 8px;
-  border: 1.5px solid var(--ink);
-  border-radius: 16px;
+  border: 1px solid var(--line, #e2ddd6);
+  border-radius: 4px;
   background: var(--surface);
   color: var(--ink);
   cursor: pointer;
@@ -127,7 +127,7 @@
 
 .chip:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(74, 64, 56, 0.14);
+  box-shadow: none;
 }
 
 .chip:focus-visible {
@@ -137,12 +137,13 @@
 
 .chipOn {
   background: var(--plum);
-  box-shadow: 3px 3px 0 var(--ink);
+  color: #fff;
+  box-shadow: none;
 }
 
 .chipAmount {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   font-size: 24px;
   line-height: 1;
 }
@@ -224,8 +225,8 @@
 
 .notice {
   background: var(--sun);
-  border: 1.5px solid var(--ink);
-  border-radius: 20px;
+  border: 1px solid var(--line, #e2ddd6);
+  border-radius: 4px;
   padding: 24px;
   margin-bottom: 28px;
   display: flex;
@@ -244,7 +245,7 @@
 
 .noticeTitle {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   font-size: 24px;
   margin: 0 0 4px;
 }

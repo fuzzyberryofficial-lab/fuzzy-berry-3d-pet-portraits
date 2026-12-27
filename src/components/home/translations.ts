@@ -6,6 +6,7 @@ export interface HomeTranslation extends NavTranslation {
   heroTitleB: string;
   heroBody: string;
   heroSticker: string;
+  lifeTitle: string;
   heroPriceLine: string;
   baKicker: string;
   baTitle: string;
@@ -52,6 +53,7 @@ export const TR: Record<Lang, HomeTranslation> = {
     heroTitleB: "Fine Art",
     heroBody: "Send us one photo. We hand-paint it, layer by layer, onto crystal-clear acrylic and ship it to you, free within the EU.",
     heroSticker: "6 Hand-Painted Layers",
+    lifeTitle: "Real pets, right next to their portrait.",
     heroPriceLine: "from €179, about 3 weeks of hand-painting",
     baKicker: "Real Portraits",
     baTitle: "From Photo to Hand-Painted Art",
@@ -93,6 +95,7 @@ export const TR: Record<Lang, HomeTranslation> = {
     heroTitleB: "Kunstwerk",
     heroBody: "Schicken Sie uns ein Foto. Wir malen es in Handarbeit Schicht für Schicht auf klares Acryl und schicken es Ihnen, innerhalb der EU kostenlos.",
     heroSticker: "6 Schichten, handgemalt",
+    lifeTitle: "Echte Lieblinge, direkt neben ihrem Porträt.",
     heroPriceLine: "ab 179 €, ca. 3 Wochen Handmalerei",
     baKicker: "Echte Porträts",
     baTitle: "Vom Foto zum Kunstwerk",

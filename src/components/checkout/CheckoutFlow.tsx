@@ -451,7 +451,7 @@ export default function CheckoutFlow() {
                   <div
                     key={key}
                     className={styles.collectionCard}
-                    style={{ boxShadow: selected ? "6px 6px 0 var(--berry)" : "4px 4px 0 var(--ink)" }}
+                    style={{ boxShadow: selected ? "0 0 0 2px var(--berry)" : "none" }}
                     onClick={() => selectCollection(key)}
                   >
                     <div className={styles.collectionKicker}>{label.kicker}</div>

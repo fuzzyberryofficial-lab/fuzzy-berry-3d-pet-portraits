@@ -1,14 +1,15 @@
 .page {
-  --bg: #fffcf7;
+  --bg: #faf6ef;
   --surface: #ffffff;
-  --ink: #332f2a;
-  --berry: #4c6fe0;
-  --berry-dark: #3854b8;
-  --sun: #ffe9a3;
-  --mint: #fef3ea;
-  --plum: #ffafc7;
-  --plum-badge: #cc3a64;
-  --navy: #1f2f5c;
+  --line: #e2ddd6;
+  --ink: #3f3631;
+  --berry: #7a2626;
+  --berry-dark: #5c1c1c;
+  --sun: #f4efe9;
+  --mint: #f6f4f1;
+  --plum: #7a2626;
+  --plum-badge: #7a2626;
+  --navy: #7a2626;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-poppins), sans-serif;
@@ -26,13 +27,25 @@
    lines can't be balanced by the browser and wrap normally.) */
 .page h1,
 .page h2,
-.page h3,
+.page h3 {
+  text-wrap: balance;
+}
+
+/* Body text fills its lines naturally; only a lonely last word is avoided. */
 .page p,
 .page li,
 .page figcaption,
 .page td,
 .page th {
-  text-wrap: balance;
+  text-wrap: pretty;
+}
+
+/* Light, calm headings in the style of a Paris maison. */
+.page h1,
+.page h2 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .page a {
@@ -81,7 +94,7 @@
   top: 0;
   background: var(--bg);
   z-index: 10;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--line, #e2ddd6);
   flex-wrap: wrap;
 }
 
@@ -179,7 +192,7 @@
   gap: 5px;
   width: 38px;
   height: 38px;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line, #e2ddd6);
   border-radius: 50%;
   background: var(--surface);
   cursor: pointer;
@@ -228,7 +241,7 @@
     order: 4;
     margin-top: 16px;
     padding-top: 16px;
-    border-top: 1.5px solid var(--ink);
+    border-top: 1px solid var(--line, #e2ddd6);
   }
 }
 
@@ -257,7 +270,7 @@
   font-weight: 700;
   font-size: 14px;
   background: var(--surface);
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line, #e2ddd6);
   border-radius: 999px;
   padding: 4px;
 }
@@ -323,19 +336,21 @@
 
 /* — buttons — */
 .btn {
-  font-family: var(--font-baloo), sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  border-radius: 999px;
-  padding: 14px 28px;
-  border: 1.5px solid var(--ink);
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  padding: 16px 30px;
+  border: 1px solid var(--ink);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
+    background 0.15s ease,
+    color 0.15s ease;
   text-decoration: none;
   white-space: nowrap;
   flex: none;
@@ -343,33 +358,34 @@
 
 .btnPrimary {
   background: var(--plum);
-  color: var(--ink);
+  color: #fff !important;
   border-color: transparent;
-  box-shadow: 0 4px 14px rgba(51, 47, 42, 0.22);
+  box-shadow: none;
 }
 
 .btnPrimary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(74, 64, 56, 0.28);
+  background: #5c1c1c;
+  box-shadow: none;
 }
 
 .btnOutline {
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 2px 10px rgba(74, 64, 56, 0.1);
+  box-shadow: none;
 }
 
 .btnOutline:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(74, 64, 56, 0.16);
+  background: var(--mint);
+  box-shadow: none;
 }
 
 /* — kicker / section text — */
 .kicker {
-  font-family: var(--font-baloo), sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.03em;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--berry);
   margin: 0 0 10px;
   display: inline-block;
@@ -378,8 +394,8 @@
 .stripe {
   height: 10px;
   background: var(--sun);
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1.5px solid var(--ink);
+  border-top: 1px solid var(--line, #e2ddd6);
+  border-bottom: 1px solid var(--line, #e2ddd6);
 }
 
 /* — scroll reveal — */
@@ -407,8 +423,8 @@
 /* — cards — */
 .card {
   background: var(--surface);
-  border: 1.5px solid var(--ink);
-  border-radius: 24px;
+  border: 1px solid var(--line, #e2ddd6);
+  border-radius: 4px;
   padding: 22px;
   transition:
     transform 0.2s ease,
@@ -427,8 +443,8 @@
   border-spacing: 0;
   font-size: 15px;
   background: var(--surface);
-  border: 1.5px solid var(--ink);
-  border-radius: 18px;
+  border: 1px solid var(--line, #e2ddd6);
+  border-radius: 4px;
   overflow: hidden;
 }
 
@@ -441,7 +457,7 @@
   background: var(--sun);
   color: var(--ink);
   padding: 10px 14px;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--line, #e2ddd6);
 }
 
 .table td {
@@ -476,8 +492,8 @@
   padding: 10px 14px;
   font: inherit;
   font-size: 15px;
-  border: 1.5px solid var(--ink);
-  border-radius: 14px;
+  border: 1px solid var(--line, #e2ddd6);
+  border-radius: 4px;
   background: var(--surface);
   box-sizing: border-box;
   color: inherit;
@@ -504,7 +520,7 @@
 /* — footer — */
 .footer {
   padding: 32px 8vw;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--line, #e2ddd6);
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -532,7 +548,7 @@
 .socialIcon {
   background: var(--ink);
   color: #fff;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line, #e2ddd6);
   border-radius: 50%;
   width: 38px;
   height: 38px;
@@ -550,6 +566,6 @@
 .imageFrame {
   position: relative;
   overflow: hidden;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line, #e2ddd6);
   background: rgba(74, 64, 56, 0.06);
 }

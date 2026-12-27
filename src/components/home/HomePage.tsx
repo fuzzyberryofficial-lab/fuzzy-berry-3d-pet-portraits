@@ -19,6 +19,13 @@ import ChristmasCountdown from "../site/ChristmasCountdown";
 import AskFirst from "../site/AskFirst";
 import { TR } from "./translations";
 
+const LIFE_PHOTOS = [
+  { src: "p_cats", en: "Two cats next to their portrait", de: "Zwei Katzen neben ihrem Porträt" },
+  { src: "p_desk", en: "Persian cat next to its portrait", de: "Perserkatze neben ihrem Porträt" },
+  { src: "p_orange", en: "Ginger cat next to its portrait", de: "Rote Katze neben ihrem Porträt" },
+  { src: "p_pom", en: "Pomeranian next to its portrait", de: "Zwergspitz neben seinem Porträt" },
+];
+
 
 export default function HomePage({ instagramPosts }: { instagramPosts: string[] }) {
   const [lang, setLang] = useLang();
@@ -199,12 +206,21 @@ export default function HomePage({ instagramPosts }: { instagramPosts: string[] 
             disableRemotePlayback
             aria-label={isEn ? "A pet portrait brought to life on acrylic" : "Ein Tierporträt, auf Acryl zum Leben erweckt"}
           />
-          <div className={styles.heroStickerFloat}>{t.heroSticker}</div>
         </div>
       </section>
 
 
       <TrustStrip lang={lang} />
+
+      {/* Real photos: each pet right next to its finished portrait. */}
+      <section className={`${styles.section} ${styles.lifeSection}`}>
+        <h2 className={`${styles.sectionTitle} ${styles.sectionCentered}`}>{t.lifeTitle}</h2>
+        <div className={styles.lifeRow}>
+          {LIFE_PHOTOS.map((p) => (
+            <img key={p.src} src={`/images/rd/${p.src}.webp`} alt={isEn ? p.en : p.de} loading="lazy" className={styles.lifePhoto} />
+          ))}
+        </div>
+      </section>
 
 
       <section className={`${styles.section} ${styles.baSection}`}>

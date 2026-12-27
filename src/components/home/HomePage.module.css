@@ -12,7 +12,7 @@
 
 .heroTitle {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   font-size: 56px;
   line-height: 1.04;
   margin: 0 0 20px;
@@ -148,7 +148,7 @@
     z-index: 20;
     padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
     background: var(--bg);
-    border-top: 1.5px solid var(--ink);
+    border-top: 1px solid var(--line, #e2ddd6);
   }
 
   .stickyCtaBtn {
@@ -166,7 +166,47 @@
 }
 
 .section {
-  padding: 80px 8vw;
+  padding: 112px 8vw;
+}
+
+.lifeSection {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.lifeSection h2 {
+  padding: 0 24px;
+}
+
+.lifeRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 36px;
+}
+
+.lifePhoto {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  display: block;
+  background: var(--mint);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .lifeSection {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .lifeRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .baSection {
@@ -176,8 +216,8 @@
 .giftSection {
   padding: 64px 8vw;
   background: var(--sun);
-  border-top: 3px solid var(--ink);
-  border-bottom: 3px solid var(--ink);
+  border-top: 1px solid var(--line, #e2ddd6);
+  border-bottom: 1px solid var(--line, #e2ddd6);
 }
 
 .giftActions {
@@ -191,7 +231,7 @@
 
 .sectionTitle {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   margin: 0 0 8px;
   font-size: 38px;
 }
@@ -230,7 +270,7 @@
 
 .cardTitle {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   margin: 0 0 8px;
   font-size: 22px;
 }
@@ -247,8 +287,8 @@
 
 .mintSection {
   background: var(--mint);
-  border-top: 3px solid var(--ink);
-  border-bottom: 3px solid var(--ink);
+  border-top: 1px solid var(--line, #e2ddd6);
+  border-bottom: 1px solid var(--line, #e2ddd6);
 }
 
 .splitGrid {
@@ -262,8 +302,8 @@
   position: relative;
   width: 100%;
   height: 380px;
-  border-radius: 24px;
-  border: 4px solid var(--ink);
+  border-radius: 4px;
+  border: 1px solid var(--line, #e2ddd6);
   transform: rotate(2deg);
   overflow: hidden;
   background: var(--surface);
@@ -290,14 +330,14 @@
   color: var(--ink);
   text-align: center;
   padding: 24px;
-  border: 3px dashed var(--ink);
-  border-radius: 20px;
+  border: 1px dashed var(--line, #e2ddd6);
+  border-radius: 4px;
   margin: 6px;
 }
 
 .craftTitle {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   margin: 0 0 16px;
   font-size: 36px;
 }
@@ -310,7 +350,7 @@
 
 .boxTitle {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   margin: 0 0 10px;
   font-size: 36px;
 }
@@ -333,13 +373,13 @@
   gap: 16px;
   align-items: flex-start;
   background: rgba(255, 255, 255, 0.5);
-  border-radius: 16px;
+  border-radius: 4px;
   padding: 16px 18px;
 }
 
 .boxItemNumber {
   font-family: var(--font-baloo), sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--ink);
   border: 1px solid var(--ink);
   border-radius: 50%;
@@ -397,7 +437,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line, #e2ddd6);
   background: var(--surface);
   font-size: 16px;
   cursor: pointer;
@@ -437,7 +477,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line, #e2ddd6);
   background: var(--surface);
   padding: 0;
   cursor: pointer;

@@ -29,15 +29,16 @@
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid var(--line, #e2ddd6);
-  background: #25d366;
-  color: #0b3d1f;
+  background: var(--plum, #3d2b22);
+  color: #fff !important;
+  border-color: transparent;
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
 }
 
 .wa:hover {
-  background: #1fbf5b;
+  background: #7a2626;
 }
 
 .mail {

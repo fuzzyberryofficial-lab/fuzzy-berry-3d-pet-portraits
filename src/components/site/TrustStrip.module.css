@@ -1,5 +1,7 @@
 .band {
-  padding: 28px 24px;
+  padding: 44px 24px;
+  background: #7a2626;
+  color: #faf6ef;
 }
 
 .grid {
@@ -51,13 +53,14 @@
   font-size: 16px;
   line-height: 1.25;
   margin-top: 2px;
+  color: #faf6ef;
 }
 
 .item div > span {
   display: block;
   font-size: 14px;
   line-height: 1.45;
-  color: #6b655c;
+  color: #f1e4dc;
   margin-top: 3px;
 }
 

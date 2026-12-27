@@ -30,7 +30,7 @@ const svg = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", stroke
 const CARDS = [
   {
     title: "Ein Foto genügt",
-    text: "Das Gesicht gut erkennbar, mehr braucht es nicht.",
+    text: "Das Gesicht sollte gut zu erkennen sein, mehr braucht es nicht.",
     icon: (
       <svg {...svg} aria-hidden="true">
         <path d="M4 8h3l2-2.5h6L17 8h3v11H4z" />
@@ -109,7 +109,7 @@ export default function AndenkenPage() {
             Ein Andenken, das bleibt
           </h1>
           <p className={styles.lead}>
-            Ihr Haustier, von Hand gemalt auf Schichten aus klarem Acryl. Fast lebendig, jeden Tag bei Ihnen.
+            Ihr Haustier, von Hand gemalt auf Schichten aus klarem Acryl. Fast lebendig und jeden Tag bei Ihnen.
           </p>
           <div className={styles.buttons}>
             <Link href="/de/collection" className={`${siteStyles.btn} ${siteStyles.btnPrimary}`}>

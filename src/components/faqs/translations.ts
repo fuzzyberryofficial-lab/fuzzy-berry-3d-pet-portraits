@@ -100,15 +100,6 @@ export const FAQ_EN: FaqGroup[] = [
         ],
       },
       {
-        q: "What makes Fuzzy Berry's acrylic portraits unique?",
-        summary: "100% hand-painted in multi-layered acrylic for real 3D depth.",
-        bullets: [
-          "True hand-painted fine art: No prints. Every single layer is painted by hand onto clear acrylic",
-          "Luminous 3D effect: Light passes through the layers to bring your pet's eyes and fur to life",
-          "Modern keepsake: A sleek, timeless art piece designed to elevate any room",
-        ],
-      },
-      {
         q: "Can you create a portrait of a pet who has passed away?",
         summary: "Yes, absolutely. Made with extra care to honor their memory.",
         bullets: [
@@ -149,14 +140,6 @@ export const FAQ_EN: FaqGroup[] = [
         bullets: [
           "Before painting: You can cancel for a full refund before you confirm final details with us",
           "Once painting starts: Because each portrait is custom-made, refunds are no longer possible once hand-painting has begun",
-        ],
-      },
-      {
-        q: "Is it possible to rush my order?",
-        summary: "While we don't offer standard rush shipping, we'll always try our best to help!",
-        bullets: [
-          "Hand-painted precision: Every layer requires specific drying and curing time",
-          "Need it by a specific date? Drop us a message before ordering. If our studio schedule allows, we'll do our absolute best to accommodate you",
         ],
       },
     ],
@@ -232,15 +215,6 @@ export const FAQ_DE: FaqGroup[] = [
         ],
       },
       {
-        q: "Was macht die Acrylporträts von Fuzzy Berry einzigartig?",
-        summary: "100 % handgemalt in mehreren Acrylschichten, für echte 3D-Tiefe.",
-        bullets: [
-          "Echte Handarbeit: Kein Druck. Jede einzelne Schicht wird von Hand auf klares Acryl gemalt",
-          "Leuchtender 3D-Effekt: Licht durchdringt die Schichten und lässt Augen und Fell lebendig wirken",
-          "Modernes Erinnerungsstück: Ein Bild, das Sie jeden Tag sehen",
-        ],
-      },
-      {
         q: "Können Sie ein Porträt eines verstorbenen Haustiers anfertigen?",
         summary: "Ja, sehr gerne. Mit besonderer Sorgfalt, um die Erinnerung an Ihr Tier zu ehren.",
         bullets: [
@@ -281,14 +255,6 @@ export const FAQ_DE: FaqGroup[] = [
         bullets: [
           "Vor dem Malen: Sie erhalten eine volle Rückerstattung, solange wir die finalen Details noch nicht gemeinsam bestätigt haben",
           "Sobald das Malen begonnen hat: Da jedes Porträt eine Einzelanfertigung ist, ist danach keine Rückerstattung mehr möglich",
-        ],
-      },
-      {
-        q: "Kann ich meine Bestellung beschleunigen lassen?",
-        summary: "Eine Expressanfertigung bieten wir nicht standardmäßig an, aber wir versuchen immer zu helfen.",
-        bullets: [
-          "Präzise Handarbeit braucht Zeit: Jede Schicht muss einzeln trocknen und aushärten",
-          "Brauchen Sie es bis zu einem bestimmten Termin? Schreiben Sie uns vor der Bestellung. Wenn es unser Zeitplan erlaubt, tun wir unser Möglichstes",
         ],
       },
     ],

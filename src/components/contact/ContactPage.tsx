@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "@/components/site/LocalLink";
 import { baloo, poppins } from "../site/fonts";
 import siteStyles from "../site/site.module.css";
 import styles from "./ContactPage.module.css";
@@ -59,9 +58,6 @@ export default function ContactPage() {
             </a>
           </p>
           <SocialIcons className={styles.socialRow} />
-          <Link href="/showroom" className={styles.storesLine} style={{ color: "var(--berry)" }}>
-            {t.stores}
-          </Link>
         </div>
 
         {submitted ? (

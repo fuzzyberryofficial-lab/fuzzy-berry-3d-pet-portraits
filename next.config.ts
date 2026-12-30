@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
         destination: "https://www.fuzzyberry.de/:path",
         permanent: true,
       },
+      // Showroom hidden for now (Frankfurt display ended 2026-12-30). Temporary,
+      // so it can come back: remove these two entries and re-add the menu link.
+      { source: "/showroom", destination: "/collection", permanent: false },
+      { source: "/de/showroom", destination: "/de/collection", permanent: false },
     ];
   },
 };

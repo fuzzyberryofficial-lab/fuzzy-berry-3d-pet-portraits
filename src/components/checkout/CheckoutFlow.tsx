@@ -251,7 +251,7 @@ export default function CheckoutFlow() {
   const typeBase = collectionBase && typeKey ? collectionBase.types[typeKey] : null;
   const size = typeBase ? typeBase.sizes[sizeIndex] : null;
   const portraitPrice = size ? size.price : 0;
-  const shippingCost = getShippingRate(ship.country);
+  const shippingCost = getShippingRate(ship.country, size?.label);
   const countryOptions = useMemo(() => {
     let names: Intl.DisplayNames | null = null;
     try {

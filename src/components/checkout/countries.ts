@@ -274,41 +274,65 @@ export const EU_COUNTRY_CODES = new Set([
   "SE",
 ]);
 
-export type ShippingZone = "domestic" | "eu" | "europe" | "world";
+export type ShippingZone = "domestic" | "eu" | "z2" | "z3" | "z4" | "z5";
 
-// European countries outside the EU (Austrian Post "Rest Europa" zone).
-const EUROPE_NON_EU = new Set([
-  "AD", "AL", "BA", "BY", "CH", "FO", "GB", "GG", "GI", "IM", "IS", "JE", "LI", "MC", "MD", "ME", "MK", "NO", "RS", "SM", "TR", "UA", "VA", "XK",
+// Austrian Post "Paket Plus International" zones (tracked parcel), from
+// post.at/zonen, checked 2026-12-30. Any country not listed falls into zone 4.
+// Monaco is in Post's EU zone 1b but not in the EU, so it pays the zone 2 rate.
+const ZONE_2 = new Set([
+  "AD", "AL", "AM", "AZ", "BA", "BY", "CH", "DZ", "EG", "FO", "GB", "GE", "GI", "GL", "IL", "IS", "LB", "LI", "LY", "MA", "MC", "MD", "ME", "MK", "NO", "PS", "RS", "RU", "SM", "SY", "TN", "TR", "UA", "VA", "XK",
+]);
+const ZONE_3 = new Set([
+  "AE", "BF", "BH", "BJ", "CA", "CF", "CI", "CM", "CV", "DJ", "ER", "ET", "FM", "GH", "GM", "GN", "GW", "IQ", "IR", "JO", "KG", "KW", "KZ", "LR", "MH", "ML", "MR", "NE", "NG", "OM", "PW", "QA", "SA", "SD", "SL", "SN", "SO", "SS", "TD", "TG", "TJ", "TM", "UZ", "YE",
+]);
+const ZONE_5 = new Set([
+  "AU", "CK", "FJ", "KI", "NC", "NR", "NU", "NZ", "PF", "PG", "PN", "SB", "TK", "TO", "TV", "VU", "WF", "WS",
 ]);
 
-// Luna, 2026-12-04: free shipping inside the EU; outside the EU the cheapest
-// Austrian Post option (Brief International XL Economy, up to 2 kg: 10.20 Rest
-// Europa, 22.50 Welt) rounded up a little for packaging.
-const SHIPPING_RATES: Record<ShippingZone, number> = {
-  domestic: 0,
-  eu: 0,
-  europe: 15,
-  world: 30,
+// Luna, 2026-12-30: shipping by region. EU and Austria stay free. Outside the
+// EU: tracked parcel, priced from Post's tariff (valid from 1.7.2026) plus
+// packaging. Normal sizes ship up to 2 kg, the large 20×40 cm size about
+// 2.5 kg (4 kg bracket). Post's own prices up to 2 kg: 22.55 / 29.34 / 39.73 /
+// 48.24; up to 4 kg: 30.96 / 42.13 / 53.65 / 72.43 (zones 2 / 3 / 4 / 5).
+const SHIPPING_RATES: Record<ShippingZone, { normal: number; large: number }> = {
+  domestic: { normal: 0, large: 0 },
+  eu: { normal: 0, large: 0 },
+  z2: { normal: 25, large: 35 },
+  z3: { normal: 32, large: 45 },
+  z4: { normal: 42, large: 59 },
+  z5: { normal: 49, large: 75 },
 };
+
+// Sizes that need the heavier parcel bracket.
+const LARGE_SIZE_LABELS = new Set(["20×40 cm"]);
+
+export function isLargeSize(sizeLabel: string | null | undefined): boolean {
+  return !!sizeLabel && LARGE_SIZE_LABELS.has(sizeLabel);
+}
 
 export function getShippingZone(code: string): ShippingZone {
   if (code === DOMESTIC_COUNTRY_CODE) return "domestic";
   if (EU_COUNTRY_CODES.has(code)) return "eu";
-  if (EUROPE_NON_EU.has(code)) return "europe";
-  return "world";
+  if (ZONE_2.has(code)) return "z2";
+  if (ZONE_3.has(code)) return "z3";
+  if (ZONE_5.has(code)) return "z5";
+  return "z4";
 }
 
-export function getShippingRate(code: string): number {
-  return SHIPPING_RATES[getShippingZone(code)];
+export function getShippingRate(code: string, sizeLabel?: string | null): number {
+  const rate = SHIPPING_RATES[getShippingZone(code)];
+  return isLargeSize(sizeLabel) ? rate.large : rate.normal;
 }
 
-const ZONE_LABELS: Record<ShippingZone, string> = {
-  domestic: "Austria",
-  eu: "EU",
-  europe: "Europe outside the EU",
-  world: "International",
+const ZONE_LABELS: Record<ShippingZone, { en: string; de: string }> = {
+  domestic: { en: "Austria", de: "Österreich" },
+  eu: { en: "EU", de: "EU" },
+  z2: { en: "rest of Europe", de: "übriges Europa" },
+  z3: { en: "Canada and the Middle East", de: "Kanada und Naher Osten" },
+  z4: { en: "worldwide", de: "weltweit" },
+  z5: { en: "Australia and Oceania", de: "Australien und Ozeanien" },
 };
 
-export function getShippingZoneLabel(zone: ShippingZone): string {
-  return ZONE_LABELS[zone];
+export function getShippingZoneLabel(zone: ShippingZone, lang: "en" | "de" = "en"): string {
+  return ZONE_LABELS[zone][lang];
 }

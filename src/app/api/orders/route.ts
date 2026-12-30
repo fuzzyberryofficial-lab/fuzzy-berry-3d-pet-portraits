@@ -122,7 +122,7 @@ export async function POST(request: Request) {
 
   const shippingCountry = body.ship.country || "";
   const shippingZone = getShippingZone(shippingCountry);
-  const shippingRate = getShippingRate(shippingCountry);
+  const shippingRate = getShippingRate(shippingCountry, size.label);
   lineItems.push({
     price_data: {
       currency: CURRENCY,
@@ -133,8 +133,8 @@ export async function POST(request: Request) {
               ? "Kostenloser Versand"
               : "Free shipping"
             : body.lang === "de"
-              ? `Versand (${shippingZone === "europe" ? "Europa außerhalb der EU" : "International"})`
-              : `Shipping (${getShippingZoneLabel(shippingZone)})`,
+              ? `Versand mit Sendungsverfolgung (${getShippingZoneLabel(shippingZone, "de")})`
+              : `Tracked shipping (${getShippingZoneLabel(shippingZone, "en")})`,
       },
       unit_amount: shippingRate * 100,
     },

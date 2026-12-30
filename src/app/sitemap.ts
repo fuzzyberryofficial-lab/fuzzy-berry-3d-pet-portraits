@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { DE_PAGES, pathForLang } from "@/lib/langRoutes";
+import { RATGEBER } from "@/lib/ratgeber";
 
 const EN_ONLY = ["/checkout"];
 // German-only pages (no English version yet).
-const DE_ONLY = ["/de/andenken"];
+const DE_ONLY = ["/de/andenken", "/de/ratgeber", ...RATGEBER.map((a) => `/de/ratgeber/${a.slug}`)];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;

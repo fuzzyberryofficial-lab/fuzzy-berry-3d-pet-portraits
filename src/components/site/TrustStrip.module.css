@@ -5,7 +5,8 @@
 }
 
 .grid {
-  max-width: 1100px;
+  /* Three items since the showroom one was removed: keep them close together. */
+  max-width: 860px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -21,7 +21,8 @@ const LINKS: { key: NavPage; href: string; label: keyof NavTranslation }[] = [
   { key: "about", href: "/about", label: "navAbout" },
   { key: "faqs", href: "/faqs", label: "navFaqs" },
   { key: "contact", href: "/contact", label: "navContact" },
-  { key: "showroom", href: "/showroom", label: "navShowroom" },
+  // Showroom hidden since 2026-12-30 (Frankfurt display ended). Page code kept; add
+  // { key: "showroom", href: "/showroom", label: "navShowroom" } back to show it again.
 ];
 
 export default function SiteNav({ t, lang, onLangChange, current, hideCtaOnMobile }: SiteNavProps) {
